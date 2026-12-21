@@ -231,5 +231,30 @@
     "url": "https://openai.com/business/customer-stories/qodo",
     "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
     "first_seen": "2026-12-21"
+  },
+  "f4ae65540302e79d": {
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "title": "Google’s 70 most helpful tips and prompts of 2026",
+    "first_seen": "2026-12-21"
+  },
+  "9935b53850acd722": {
+    "url": "https://openai.com/index/voyager",
+    "title": "Introducing OpenAI Voyager",
+    "first_seen": "2026-12-21"
+  },
+  "446ffdd3202a17c5": {
+    "url": "https://openai.com/index/gpt-ada-physics",
+    "title": "GPT-Ada helps physicists make progress on decades-old problems",
+    "first_seen": "2026-12-21"
+  },
+  "7686e777aa8296aa": {
+    "url": "https://openai.com/index/next-generation-game-development",
+    "title": "The next generation of game development",
+    "first_seen": "2026-12-21"
+  },
+  "52890464b930b8e6": {
+    "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "first_seen": "2026-12-21"
   }
 }
