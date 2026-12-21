@@ -1913,16 +1913,40 @@ Using ${tools}, adapt this into a multi-channel matrix:
 
         grid.querySelectorAll(".preview-img").forEach((img) => {
           const stage = img.closest(".preview-stage");
-          const onLoaded = () => { if (img.naturalWidth > 0) stage.classList.add("loaded"); };
-          if (img.complete && img.naturalWidth > 0) onLoaded();
-          else img.addEventListener("load", onLoaded, { once: true });
+          let settled = false;
+          const finishLoaded = () => {
+            if (settled) return;
+            if (img.naturalWidth > 0) {
+              settled = true;
+              clearTimeout(timer);
+              stage.classList.add("loaded");
+            }
+          };
+          const showFallback = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            stage.classList.add("fallback");
+          };
+          // Fast 2.8s timeout fallback so no-VPN users in China never wait on blocked Google/WP hosts
+          const timer = setTimeout(() => {
+            if (!settled && (!img.complete || img.naturalWidth === 0)) {
+              showFallback();
+            }
+          }, 2800);
+
+          if (img.complete && img.naturalWidth > 0) {
+            finishLoaded();
+          } else {
+            img.addEventListener("load", finishLoaded, { once: true });
+          }
           img.addEventListener("error", () => {
             const fb = img.dataset.fallback;
-            if (fb && img.src !== fb && !img.dataset.triedFallback) {
+            if (!settled && fb && img.src !== fb && !img.dataset.triedFallback) {
               img.dataset.triedFallback = "1";
               img.src = fb;
             } else {
-              stage.classList.add("fallback");
+              showFallback();
             }
           });
         });
