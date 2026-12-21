@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21 15:09",
-  "content_signature": "29a8c3c2dbc53c5fed15ae05076b29c28bceacf21ad69539e3bdf43a838af979",
+  "updated_at": "2026-12-21 07:29",
+  "content_signature": "8563f3e7f3be80ab3d4424364fa99af09d312477b102a8766ca7b00e5c738316",
   "total": 30,
   "breaking_count": 7,
   "items": [
@@ -179,7 +179,7 @@
       "desc": "国产高质感 AI 视频与图生视频创意广场，直接看热门镜头提示词与运镜案例。",
       "desc_en": "High-fidelity AI video generation showcase featuring trending camera prompts and visual demos.",
       "url": "https://klingai.com/",
-      "preview_image": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/kling-web/kling-logo-payment-en.png",
+      "preview_image": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-web/kling-logo-payment-en.png",
       "date": "2026-12-21",
       "breaking": false,
       "source": "curated"
