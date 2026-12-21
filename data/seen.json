@@ -171,5 +171,65 @@
     "url": "https://www.aibase.com/zh",
     "title": "AIbase 中文 AI 快讯与工具库",
     "first_seen": "2026-12-21"
+  },
+  "70fbaaf2e9debbf8": {
+    "url": "https://docs.anthropic.com/en/resources/prompt-library/library",
+    "title": "Claude 官方提示词库（Prompt Library）",
+    "first_seen": "2026-12-21"
+  },
+  "13d96f6971fff698": {
+    "url": "https://github.com/anthropics/claude-code",
+    "title": "Claude Code 官方仓库（Vibe Coding 神器）",
+    "first_seen": "2026-12-21"
+  },
+  "d439ce023987a7d3": {
+    "url": "https://github.com/anthropics/anthropic-cookbook",
+    "title": "Anthropic Cookbook（Claude 实战配方库）",
+    "first_seen": "2026-12-21"
+  },
+  "f6aa679babd7a46a": {
+    "url": "https://www.anthropic.com/news",
+    "title": "Anthropic 官方发布与研究动态",
+    "first_seen": "2026-12-21"
+  },
+  "141b00a4493696f5": {
+    "url": "https://cookbook.openai.com/",
+    "title": "OpenAI Cookbook（官方实战案例库）",
+    "first_seen": "2026-12-21"
+  },
+  "7476c49225f8d896": {
+    "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+    "title": "OpenAI 官方提示词工程指南",
+    "first_seen": "2026-12-21"
+  },
+  "2cbd17da7c119dfc": {
+    "url": "https://notebooklm.google.com/",
+    "title": "NotebookLM（AI 播客与资料研读神器）",
+    "first_seen": "2026-12-21"
+  },
+  "88f5bfc0a828ea1a": {
+    "url": "https://openai.com/index/human-oversight-of-ai-research",
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "first_seen": "2026-12-21"
+  },
+  "88243b2551bd3a7b": {
+    "url": "https://openai.com/index/how-we-built-intelligent-ui",
+    "title": "How we built Intelligent UI in ChatGPT",
+    "first_seen": "2026-12-21"
+  },
+  "59a3bc9939b05d6b": {
+    "url": "https://openai.com/index/introducing-gpt-live-1-2",
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "first_seen": "2026-12-21"
+  },
+  "5bd559d3620895a8": {
+    "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+    "first_seen": "2026-12-21"
+  },
+  "cafa28babd98a68f": {
+    "url": "https://openai.com/business/customer-stories/qodo",
+    "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+    "first_seen": "2026-12-21"
   }
 }

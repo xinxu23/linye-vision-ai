@@ -11,7 +11,7 @@
    - **中文模式**：展示 **Global 前沿工具 + 中国好玩 AI 社区**（WaytoAGI、DeepSeek、即梦 AI、可灵 AI、Muse 中文实战库）；
    - **English (Global) 模式**：全站切换为原生英文 UI / 配方模板 / SOP，仅展示 Global 资源。
 2. **每 6 小时自动巡检新模型 + 重磅发布置顶**：
-   - `.github/workflows/auto-sync.yml` 每 6 小时巡检一次 Google AI Blog、Hugging Face Blog 与 GitHub 仓库，检测到新模型/重大发布自动打上 **`重磅 / NEW`** 标签并置顶展示；
+   - `.github/workflows/auto-sync.yml` 每 6 小时巡检一次 OpenAI News、Google AI Blog、Hugging Face Blog 与 GitHub 仓库（覆盖 Claude、ChatGPT/OpenAI、Gemini、Meta Muse、Antigravity、Grok），检测到新模型/重大发布自动打上 **`重磅 / NEW`** 标签并置顶展示；
    - 仅在发现实质新内容时才提交更新并触发 Cloudflare Pages 自动重新上线（也可在 GitHub Actions 里点 `Run workflow` 随时手动秒更）。
 3. **迷你浏览器网页预览窗 + 互动式「AI 玩法配方生成器」**：
    - 每张卡片自带真实网页封面/快照预览与放大弹窗；

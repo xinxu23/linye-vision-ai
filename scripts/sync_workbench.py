@@ -45,6 +45,8 @@ USER_AGENT = (
 
 TOOL_DISPLAY_MAP = {
     "muse": "Meta Muse",
+    "claude": "Claude",
+    "openai": "ChatGPT",
     "gemini": "Gemini",
     "antigravity": "Antigravity",
     "grok": "Grok",
@@ -331,10 +333,14 @@ def fetch_rss_feed(
         short_desc = summary[:150] + ("..." if len(summary) > 150 else "")
         breaking = is_breaking_text(f"{title} {summary}", breaking_keywords)
 
-        # Infer smarter tool match if title explicitly mentions antigravity / grok / muse
+        # Infer smarter tool match if title explicitly mentions a flagship brand
         inferred_tool = tool
         low_title = title.lower()
-        if "antigravity" in low_title:
+        if "claude" in low_title or "anthropic" in low_title:
+            inferred_tool = "claude"
+        elif "openai" in low_title or "chatgpt" in low_title or "gpt-" in low_title or "codex" in low_title or "sora" in low_title:
+            inferred_tool = "openai"
+        elif "antigravity" in low_title:
             inferred_tool = "antigravity"
         elif "grok" in low_title:
             inferred_tool = "grok"

@@ -23,6 +23,8 @@
       --ring: #2563eb;
 
       --muse-glow: rgba(225, 29, 72, 0.14);
+      --claude-glow: rgba(217, 119, 87, 0.16);
+      --openai-glow: rgba(16, 163, 127, 0.16);
       --gemini-glow: rgba(59, 130, 246, 0.15);
       --antigravity-glow: rgba(124, 58, 237, 0.15);
       --grok-glow: rgba(24, 24, 27, 0.12);
@@ -262,11 +264,13 @@
 
     .breaking-link:hover { text-decoration: underline; }
 
-    /* 4-Tool Showcase Dock */
-    .tool-dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; text-align: left; }
+    /* 6-Tool Flagship Showcase Dock (3x2 balanced bento grid) */
+    .tool-dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: left; }
     .dock-card { position: relative; display: flex; align-items: center; gap: 13px; padding: 14px 15px; border-radius: var(--radius-md); background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border); box-shadow: var(--shadow-xs); cursor: pointer; transition: transform 300ms var(--ease-spring), box-shadow 260ms var(--ease-smooth), border-color 240ms var(--ease-smooth), background 240ms var(--ease-smooth); overflow: hidden; }
     .dock-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); background: #ffffff; }
     .dock-card[data-tool="muse"]:hover, .dock-card[data-tool="muse"].active { border-color: rgba(225, 29, 72, 0.35); box-shadow: 0 14px 32px -10px var(--muse-glow), 0 0 0 1px rgba(225, 29, 72, 0.16); }
+    .dock-card[data-tool="claude"]:hover, .dock-card[data-tool="claude"].active { border-color: rgba(217, 119, 87, 0.4); box-shadow: 0 14px 32px -10px var(--claude-glow), 0 0 0 1px rgba(217, 119, 87, 0.18); }
+    .dock-card[data-tool="openai"]:hover, .dock-card[data-tool="openai"].active { border-color: rgba(16, 163, 127, 0.38); box-shadow: 0 14px 32px -10px var(--openai-glow), 0 0 0 1px rgba(16, 163, 127, 0.18); }
     .dock-card[data-tool="gemini"]:hover, .dock-card[data-tool="gemini"].active { border-color: rgba(37, 99, 235, 0.35); box-shadow: 0 14px 32px -10px var(--gemini-glow), 0 0 0 1px rgba(37, 99, 235, 0.16); }
     .dock-card[data-tool="antigravity"]:hover, .dock-card[data-tool="antigravity"].active { border-color: rgba(124, 58, 237, 0.35); box-shadow: 0 14px 32px -10px var(--antigravity-glow), 0 0 0 1px rgba(124, 58, 237, 0.16); }
     .dock-card[data-tool="grok"]:hover, .dock-card[data-tool="grok"].active { border-color: rgba(24, 24, 27, 0.35); box-shadow: 0 14px 32px -10px var(--grok-glow), 0 0 0 1px rgba(24, 24, 27, 0.16); }
@@ -282,6 +286,8 @@
     .brand-tile { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
     .brand-tile.muse { background: #faf7f2; border: 1px solid rgba(225, 29, 72, 0.14); box-shadow: 0 3px 10px -2px rgba(225, 29, 72, 0.18); }
     .brand-tile.muse img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-tile.claude { background: linear-gradient(135deg, #fdf4f0 0%, #fce8df 100%); border: 1px solid rgba(217, 119, 87, 0.24); box-shadow: 0 3px 10px -2px rgba(217, 119, 87, 0.2); }
+    .brand-tile.openai { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 1px solid rgba(16, 163, 127, 0.24); box-shadow: 0 3px 10px -2px rgba(16, 163, 127, 0.2); }
     .brand-tile.gemini { background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%); border: 1px solid rgba(59, 130, 246, 0.18); box-shadow: 0 3px 10px -2px rgba(59, 130, 246, 0.18); }
     .brand-tile.antigravity { background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%); border: 1px solid rgba(124, 58, 237, 0.16); box-shadow: 0 3px 10px -2px rgba(124, 58, 237, 0.16); }
     .brand-tile.grok { background: linear-gradient(145deg, #27272a 0%, #09090b 100%); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 4px 12px -2px rgba(17, 17, 20, 0.28); }
@@ -316,6 +322,8 @@
       transition: transform 300ms var(--ease-spring), box-shadow 260ms var(--ease-smooth), border-color 240ms var(--ease-smooth), background 240ms var(--ease-smooth);
     }
     .resource-card[data-tool="muse"] { --card-glow: rgba(225, 29, 72, 0.09); }
+    .resource-card[data-tool="claude"] { --card-glow: rgba(217, 119, 87, 0.11); }
+    .resource-card[data-tool="openai"] { --card-glow: rgba(16, 163, 127, 0.10); }
     .resource-card[data-tool="gemini"] { --card-glow: rgba(37, 99, 235, 0.09); }
     .resource-card[data-tool="antigravity"] { --card-glow: rgba(124, 58, 237, 0.09); }
     .resource-card[data-tool="grok"] { --card-glow: rgba(24, 24, 27, 0.07); }
@@ -760,6 +768,8 @@
           <div class="field">
             <label for="fTool" data-i18n="field_tool">所属工具</label>
             <select id="fTool" required>
+              <option value="claude">Claude</option>
+              <option value="openai">ChatGPT / OpenAI</option>
               <option value="muse">Meta Muse</option>
               <option value="gemini">Gemini</option>
               <option value="antigravity">Antigravity</option>
@@ -894,7 +904,7 @@
       // Full ZH / EN Dictionary
       const I18N = {
         zh: {
-          page_title: "Linye Vision AI玩法站 — Meta Muse · Gemini · Antigravity · Grok",
+          page_title: "Linye Vision AI玩法站 — Claude · ChatGPT · Gemini · Meta Muse · Antigravity · Grok",
           brand_name: "Linye Vision AI玩法站",
           tab_intel: "精选案例库",
           tab_generator: "玩法配方生成器",
@@ -983,7 +993,7 @@
           live_status: (ts, n) => ts ? `每 6 小时巡检新模型 · 最近同步 ${ts} · 共 ${n} 条` : `每 6 小时巡检新模型 · 共收录 ${n} 条精选`
         },
         en: {
-          page_title: "Linye Vision AI Hub — Meta Muse · Gemini · Antigravity · Grok",
+          page_title: "Linye Vision AI Hub — Claude · ChatGPT · Gemini · Meta Muse · Antigravity · Grok",
           brand_name: "Linye Vision AI Hub",
           tab_intel: "Curated Hub",
           tab_generator: "Playbook Builder",
@@ -996,7 +1006,7 @@
           xhs_stat: "36k+ Likes",
           follow_any_hint: "· Follow any to unlock Pro code",
           hero_title_html: 'Your Curated <span class="hero-accent">AI Workflows & Model</span> Radar',
-          hero_sub: "Auto-scans new AI model releases every 6 hours. Explore Meta Muse, Gemini, Antigravity & Grok use cases, previews, and custom workflow recipes.",
+          hero_sub: "Auto-scans new AI model releases every 6 hours. Explore Claude, ChatGPT, Gemini, Meta Muse, Antigravity & Grok use cases, live previews, and custom workflow recipes.",
           breaking_label: "BREAKING",
           view_all_updates: "All Releases →",
           all_tools: "All Tools",
@@ -1083,6 +1093,26 @@
             return `<img src="./assets/icons/muse.png" alt="Meta Muse" width="${size}" height="${size}" loading="lazy" />`;
           }
         },
+        claude: {
+          labelZh: "Claude",
+          labelEn: "Claude",
+          taglineZh: "深度写作、Claude Code 与长推理",
+          taglineEn: "Claude Code, writing & deep reasoning",
+          iconHtml(size) {
+            const s = Math.round(size * 0.64);
+            return `<svg width="${s}" height="${s}" viewBox="0 0 28 28" fill="none" aria-hidden="true"><g stroke="#D97757" stroke-width="2.4" stroke-linecap="round"><line x1="14" y1="3" x2="14" y2="25"/><line x1="3" y1="14" x2="25" y2="14"/><line x1="6.2" y1="6.2" x2="21.8" y2="21.8"/><line x1="21.8" y1="6.2" x2="6.2" y2="21.8"/><line x1="9.8" y1="3.8" x2="18.2" y2="24.2"/><line x1="24.2" y1="9.8" x2="3.8" y2="18.2"/></g><circle cx="14" cy="14" r="2.6" fill="#D97757"/></svg>`;
+          }
+        },
+        openai: {
+          labelZh: "ChatGPT",
+          labelEn: "ChatGPT",
+          taglineZh: "OpenAI 官方生态、Codex 与实战库",
+          taglineEn: "GPT models, Codex & OpenAI Cookbook",
+          iconHtml(size) {
+            const s = Math.round(size * 0.64);
+            return `<svg width="${s}" height="${s}" viewBox="0 0 28 28" fill="none" aria-hidden="true"><g stroke="#10A37F" stroke-width="2" stroke-linejoin="round"><circle cx="14" cy="8.5" r="4.8"/><circle cx="18.8" cy="11.2" r="4.8"/><circle cx="18.8" cy="16.8" r="4.8"/><circle cx="14" cy="19.5" r="4.8"/><circle cx="9.2" cy="16.8" r="4.8"/><circle cx="9.2" cy="11.2" r="4.8"/></g><circle cx="14" cy="14" r="3" fill="#ECFDF5" stroke="#10A37F" stroke-width="1.8"/></svg>`;
+          }
+        },
         gemini: {
           labelZh: "Gemini",
           labelEn: "Gemini",
@@ -1125,12 +1155,14 @@
         }
       };
 
-      const CORE_TOOLS = ["muse", "gemini", "antigravity", "grok"];
+      const CORE_TOOLS = ["claude", "openai", "gemini", "muse", "antigravity", "grok"];
 
       const DEFAULT_NEWS = [
+        { tool: "claude", region: "global", text: "Claude Code 与 Artifacts 成为 Vibe Coding 与长文深度写作标杆，适合复杂代码重构与高质量文案。", text_en: "Claude Code & Artifacts lead developer workflows, deep writing, and multi-file agentic refactors.", date: "精选快照", breaking: false },
+        { tool: "openai", region: "global", text: "OpenAI 官方 Cookbook 与 Agents SDK 持续更新，覆盖多模态推理、语音与自动化编排。", text_en: "OpenAI Cookbook & Agents SDK cover latest GPT models, voice, and structured production agents.", date: "精选快照", breaking: false },
         { tool: "antigravity", region: "global", text: "Remote Agents 逐步向更广泛层级开放，支持接入最新模型选择器与 MCP 联动。", text_en: "Antigravity Remote Agents expanding broadly with latest model selector & MCP integration.", date: "精选快照", breaking: false },
         { tool: "muse", region: "global", text: "本地化/轻量化编程与执行 Agent 讨论度上升，重点关注跨工具自动流与网页诊断脚本。", text_en: "Meta Muse lightweight execution agents trending for cross-app workflows & diagnostics.", date: "精选快照", breaking: false },
-        { tool: "gemini", region: "global", text: "多模态理解、长上下文与语音/TTS 能力适合批量素材分析、视频切片与多语种本地化处理。", text_en: "Gemini multimodal + long-context + TTS excel at batch video localization & analysis.", date: "精选快照", breaking: false },
+        { tool: "gemini", region: "global", text: "多模态理解、长上下文与 NotebookLM 播客能力适合批量素材分析、视频切片与多语种本地化处理。", text_en: "Gemini multimodal + long-context + NotebookLM excel at research podcasts & batch video localization.", date: "精选快照", breaking: false },
         { tool: "grok", region: "global", text: "实时舆情检索、强约束改写与反向假设验证效率高，适合社媒评论痛点挖矿与钩子测试。", text_en: "Grok real-time X search & contrarian prompting speed up audience pain-point mining.", date: "精选快照", breaking: false }
       ];
 
@@ -1481,7 +1513,7 @@ Using ${tools}, adapt this into a multi-channel matrix:
           bar.hidden = true;
         }
 
-        const counts = { muse: 0, gemini: 0, antigravity: 0, grok: 0 };
+        const counts = { claude: 0, openai: 0, gemini: 0, muse: 0, antigravity: 0, grok: 0 };
         for (const it of all) if (counts[it.tool] !== undefined) counts[it.tool] += 1;
 
         document.getElementById("toolDock").innerHTML = CORE_TOOLS.map((tool) => {

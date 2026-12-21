@@ -5,6 +5,14 @@
     "launch",
     "launching",
     "release",
+    "claude",
+    "sonnet",
+    "opus",
+    "claude code",
+    "gpt-",
+    "openai",
+    "codex",
+    "sora",
     "gemini 3",
     "gemini 4",
     "gemini titanium",
@@ -79,6 +87,86 @@
       "url": "https://medium.com/google-developer-experts/july-2026-ai-community-activity-highlights-and-achievements-53bcbe95dc5a",
       "preview_image": "fallback",
       "scrape_mode": "static"
+    },
+    {
+      "tool": "claude",
+      "region": "global",
+      "kind": "提示词",
+      "name": "Claude 官方提示词库（Prompt Library）",
+      "name_en": "Claude Official Prompt Library",
+      "desc": "Anthropic 官方整理的 60+ 高质量提示词模板，覆盖写作润色、代码重构、角色扮演与结构化分析。",
+      "desc_en": "Anthropic's official library of 60+ production-ready prompts for writing, coding, and structured reasoning.",
+      "url": "https://docs.anthropic.com/en/resources/prompt-library/library",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "claude",
+      "region": "global",
+      "kind": "工具",
+      "name": "Claude Code 官方仓库（Vibe Coding 神器）",
+      "name_en": "Claude Code (Official Repo)",
+      "desc": "Anthropic 官方终端 Agent 编程工具，支持跨文件理解、自动化改代码与 CLI 工作流。",
+      "desc_en": "Anthropic's official agentic coding CLI for autonomous multi-file edits, debugging, and workflows.",
+      "url": "https://github.com/anthropics/claude-code",
+      "scrape_mode": "github_repo",
+      "repo": "anthropics/claude-code",
+      "max_links": 4
+    },
+    {
+      "tool": "claude",
+      "region": "global",
+      "kind": "案例库",
+      "name": "Anthropic Cookbook（Claude 实战配方库）",
+      "name_en": "Anthropic Cookbook",
+      "desc": "官方开源的 Claude 实战代码与 Agent 模式集合，涵盖 Tool Use、RAG、视觉分析与多步推理。",
+      "desc_en": "Official open-source recipes for Claude tool use, RAG, multimodal vision, and agentic patterns.",
+      "url": "https://github.com/anthropics/anthropic-cookbook",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "claude",
+      "region": "global",
+      "kind": "资讯",
+      "name": "Anthropic 官方发布与研究动态",
+      "name_en": "Anthropic News & Releases",
+      "desc": "第一时间追踪 Claude 新模型发布、安全研究与产品更新公告。",
+      "desc_en": "Official announcements for Claude model launches, agent capabilities, and research updates.",
+      "url": "https://www.anthropic.com/news",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "openai",
+      "region": "global",
+      "kind": "案例库",
+      "name": "OpenAI Cookbook（官方实战案例库）",
+      "name_en": "OpenAI Cookbook",
+      "desc": "OpenAI 官方维护的高质量实战指南，涵盖 GPT / Codex / Responses API、语音与 Agent 编排。",
+      "desc_en": "Official OpenAI guides and notebooks covering GPT models, Agents SDK, voice, and structured workflows.",
+      "url": "https://cookbook.openai.com/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "openai",
+      "region": "global",
+      "kind": "提示词",
+      "name": "OpenAI 官方提示词工程指南",
+      "name_en": "OpenAI Prompt Engineering Guide",
+      "desc": "最经典的提示词工程最佳实践，适合系统提升复杂任务拆解与稳定性。",
+      "desc_en": "Canonical OpenAI best practices for reliable prompting, task decomposition, and eval-driven iteration.",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "preview_image": "fallback",
+      "scrape_mode": "static"
+    },
+    {
+      "tool": "gemini",
+      "region": "global",
+      "kind": "工具",
+      "name": "NotebookLM（AI 播客与资料研读神器）",
+      "name_en": "Google NotebookLM",
+      "desc": "丢入论文、PDF 或网页链接，一键生成双人深度讨论播客、思维导图与无幻觉资料问答。",
+      "desc_en": "Turn PDFs, links, and notes into deep-dive AI audio overviews, mind maps, and grounded Q&A.",
+      "url": "https://notebooklm.google.com/",
+      "scrape_mode": "webpage"
     },
     {
       "tool": "gemini",
@@ -256,6 +344,15 @@
       "url": "https://blog.google/technology/ai/rss/",
       "keywords": ["gemini", "agent", "antigravity", "multimodal", "mcp", "model", "veo", "flow", "gemma"],
       "max_items": 6
+    },
+    {
+      "tool": "openai",
+      "region": "global",
+      "kind": "资讯",
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "keywords": ["gpt", "introducing", "launching", "model", "agent", "codex", "sora", "chatgpt", "api", "release"],
+      "max_items": 5
     },
     {
       "tool": "antigravity",
