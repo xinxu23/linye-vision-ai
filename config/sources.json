@@ -1,0 +1,270 @@
+{
+  "breaking_keywords": [
+    "introducing",
+    "announcing",
+    "launch",
+    "launching",
+    "release",
+    "gemini 3",
+    "gemini 4",
+    "gemini titanium",
+    "grok 3",
+    "grok 4",
+    "antigravity",
+    "muse",
+    "new model",
+    "agent",
+    "open-source",
+    "open weights",
+    "发布",
+    "新模型",
+    "开源",
+    "重磅"
+  ],
+  "curated_sources": [
+    {
+      "tool": "muse",
+      "region": "global",
+      "kind": "案例库",
+      "name": "Museable 案例库",
+      "name_en": "Museable Use Cases",
+      "desc": "汇集 X、Threads、Reddit、TikTok 等平台的 Muse 自动化与脑洞用例。",
+      "desc_en": "Curated Meta Muse automation flows and creative builds sourced from X, Threads, Reddit, and TikTok.",
+      "url": "https://www.musecase.dev/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "muse",
+      "region": "cn",
+      "kind": "案例库",
+      "name": "Muse 实战案例库（中文）",
+      "name_en": "Muse Use Cases (CN)",
+      "desc": "按场景整理的中文精选合集，适合快速扫高价值玩法。",
+      "desc_en": "Chinese scenario-based collection of practical Meta Muse workflows.",
+      "url": "https://jaxxchen003.github.io/muse-use-cases/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "muse",
+      "region": "global",
+      "kind": "案例库",
+      "name": "awesome-muse-use-cases",
+      "name_en": "awesome-muse-use-cases (GitHub)",
+      "desc": "GitHub 日报型仓库，偏极客向脚本与工作流，支持追踪增量更新。",
+      "desc_en": "Daily-updated GitHub repository of developer-oriented Meta Muse scripts and agent workflows.",
+      "url": "https://github.com/cwybruce/awesome-muse-use-cases",
+      "scrape_mode": "github_repo",
+      "repo": "cwybruce/awesome-muse-use-cases",
+      "max_links": 8
+    },
+    {
+      "tool": "antigravity",
+      "region": "global",
+      "kind": "资讯",
+      "name": "Google Antigravity 官方博客",
+      "name_en": "Google Antigravity Official Blog",
+      "desc": "官方架构更新、数据管道与多 Agent 协同案例。",
+      "desc_en": "Official architecture deep-dives, agent pipelines, and multi-agent collaboration announcements.",
+      "url": "https://antigravity.google/blog/google-io-2026/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "antigravity",
+      "region": "global",
+      "kind": "案例库",
+      "name": "GDE 社区精选",
+      "name_en": "GDE Community Highlights",
+      "desc": "开发者实测 Antigravity + MCP 串联 GitHub 与后台任务。",
+      "desc_en": "Google Developer Experts showcasing Antigravity + MCP integrations with GitHub and background tasks.",
+      "url": "https://medium.com/google-developer-experts/july-2026-ai-community-activity-highlights-and-achievements-53bcbe95dc5a",
+      "preview_image": "fallback",
+      "scrape_mode": "static"
+    },
+    {
+      "tool": "gemini",
+      "region": "global",
+      "kind": "提示词",
+      "name": "Gemini 官方提示词指南与模板",
+      "name_en": "Gemini Official Prompting Guide",
+      "desc": "Google 官方多模态提示词策略、结构化输出与实战模板库。",
+      "desc_en": "Official Google Gemini prompting strategies, structured outputs, and multimodal templates.",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+      "preview_image": "fallback",
+      "scrape_mode": "static"
+    },
+    {
+      "tool": "grok",
+      "region": "global",
+      "kind": "提示词",
+      "name": "Grok Prompt Templates",
+      "name_en": "Grok Prompt Templates",
+      "desc": "营销文案、SEO、代码审查与非常规破局模板。",
+      "desc_en": "High-leverage Grok templates for marketing copy, SEO, code review, and contrarian ideation.",
+      "url": "https://promptbuilder.cc/prompts/grok",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "grok",
+      "region": "global",
+      "kind": "工具",
+      "name": "2026 Grok 提示词工具清单",
+      "name_en": "Best Prompt Tools for Grok Users",
+      "desc": "对比浏览器端提示词管理与评测工作流工具。",
+      "desc_en": "Comparison of browser-side prompt managers and evaluation workflows built for Grok power users.",
+      "url": "https://prompt-architects.com/blog/651-best-prompt-tools-for-grok-users-2026",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "案例库",
+      "name": "WaytoAGI 通往 AGI 之路",
+      "name_en": "WaytoAGI Knowledge Hub",
+      "desc": "国内最活跃的开源 AI 知识库与共学社区，收录大量好玩的中文 AI 工作流与案例。",
+      "desc_en": "Active Chinese open AI community compiling creative AI workflows and learning guides.",
+      "url": "https://www.waytoagi.com/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "DeepSeek 官方入口",
+      "name_en": "DeepSeek Official",
+      "desc": "中文深度推理与代码写作极强的国产开源大模型，适合做长逻辑拆解、深度改稿与结构化分析。",
+      "desc_en": "Open-weights Chinese reasoning model great for coding, structured analysis, and long-form writing.",
+      "url": "https://www.deepseek.com/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "即梦 AI（剪映旗下创意社区）",
+      "name_en": "Jimeng AI Creative Studio",
+      "desc": "中文提示词生图、AI 视频与对口型玩法社区，适合做社媒爆款视觉与创意短片。",
+      "desc_en": "ByteDance creative AI video and image studio popular for Chinese social visual storytelling.",
+      "url": "https://jimeng.jianying.com/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "可灵 AI（Kling）视频创意广场",
+      "name_en": "Kling AI Video Showcase",
+      "desc": "国产高质感 AI 视频与图生视频创意广场，直接看热门镜头提示词与运镜案例。",
+      "desc_en": "High-fidelity AI video generation showcase featuring trending camera prompts and visual demos.",
+      "url": "https://klingai.com/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "通义千问 Qwen Chat",
+      "name_en": "Qwen Chat",
+      "desc": "阿里开源 Qwen 旗舰在线体验，支持实时代码预览（Artifacts）、多模态与深度思考。",
+      "desc_en": "Alibaba's open-weights Qwen flagship chat with live Artifacts, coding, and multimodal reasoning.",
+      "url": "https://chat.qwen.ai/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "海螺 AI（MiniMax 视频与语音）",
+      "name_en": "Hailuo AI (MiniMax)",
+      "desc": "MiniMax 旗下爆火 AI 视频生成与拟真中文语音工具，适合做高质感短片与配音。",
+      "desc_en": "MiniMax creative AI video & expressive voice studio popular for cinematic shorts.",
+      "url": "https://hailuoai.com/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "案例库",
+      "name": "LiblibAI 哩布哩布（视觉与工作流社区）",
+      "name_en": "LiblibAI Visual & ComfyUI Hub",
+      "desc": "国内最活跃的 AI 绘画模型、LoRA 与 ComfyUI 在线工作流社区，找视觉灵感超好用。",
+      "desc_en": "China's largest AI image model, LoRA, and online ComfyUI workflow community.",
+      "url": "https://www.liblib.art/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "扣子 Coze（零代码 Agent 平台）",
+      "name_en": "Coze CN Agent Builder",
+      "desc": "字节零代码可视化搭建 AI Agent 与工作流，支持一键发布到飞书、微信与小程序。",
+      "desc_en": "Visual no-code AI agent and workflow builder for Chinese chat apps and mini-programs.",
+      "url": "https://www.coze.cn/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "Kimi 智能助手",
+      "name_en": "Kimi AI Assistant",
+      "desc": "超长上下文深度研读神器，适合一次性丢入几十份 PDF/财报做拆解、调研与 PPT。",
+      "desc_en": "Long-context Chinese AI assistant ideal for deep document research and slide creation.",
+      "url": "https://kimi.moonshot.cn/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "秘塔 AI 搜索",
+      "name_en": "Metaso AI Search",
+      "desc": "无广告中文 AI 深度搜索引擎，自动汇总多源信源并一键生成思维导图与研究大纲。",
+      "desc_en": "Ad-free Chinese AI research search engine with automatic mind-maps and structured outlines.",
+      "url": "https://metaso.cn/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "工具",
+      "name": "豆包（全能中文 AI 创作助手）",
+      "name_en": "Doubao AI Studio",
+      "desc": "支持中文自然语音聊天、AI 播客生成、轻量生图与社媒文案润色的国民级入口。",
+      "desc_en": "ByteDance's everyday Chinese AI assistant with voice chat, AI podcasts, and image creation.",
+      "url": "https://www.doubao.com/",
+      "scrape_mode": "webpage"
+    },
+    {
+      "tool": "cn_pick",
+      "region": "cn",
+      "kind": "资讯",
+      "name": "AIbase 中文 AI 快讯与工具库",
+      "name_en": "AIbase News & Directory",
+      "desc": "每日高频跟进国内外新模型与 AI 创意工具，中文分类清晰，适合顺手扫新趋势。",
+      "desc_en": "Daily Chinese AI product directory and breaking AI news tracker.",
+      "url": "https://www.aibase.com/zh",
+      "scrape_mode": "webpage"
+    }
+  ],
+  "rss_feeds": [
+    {
+      "tool": "gemini",
+      "region": "global",
+      "kind": "资讯",
+      "name": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/rss/",
+      "keywords": ["gemini", "agent", "antigravity", "multimodal", "mcp", "model", "veo", "flow", "gemma"],
+      "max_items": 6
+    },
+    {
+      "tool": "antigravity",
+      "region": "global",
+      "kind": "资讯",
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "keywords": ["release", "model", "agent", "mcp", "open", "multimodal", "deepseek", "qwen", "llama", "gemini"],
+      "max_items": 4
+    }
+  ]
+}

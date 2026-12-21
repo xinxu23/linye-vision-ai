@@ -1,0 +1,175 @@
+{
+  "bf49f9e1e3dfd76d": {
+    "url": "https://www.musecase.dev/",
+    "title": "Museable 案例库",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "31d587514209f51a": {
+    "url": "https://jaxxchen003.github.io/muse-use-cases/",
+    "title": "Muse 实战案例库（中文）",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "4a5c47023aba02fb": {
+    "url": "https://github.com/cwybruce/awesome-muse-use-cases",
+    "title": "awesome-muse-use-cases",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "27c44b8b6984073a": {
+    "url": "https://antigravity.google/blog/google-io-2026/",
+    "title": "Google Antigravity 博客",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "91871d465f2864ae": {
+    "url": "https://medium.com/google-developer-experts/july-2026-ai-community-activity-highlights-and-achievements-53bcbe95dc5a",
+    "title": "GDE 社区精选",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "094eac9588f20b83": {
+    "url": "https://ai.google.dev/gemini-api/prompts",
+    "title": "Gemini 官方提示词库（Prompt Gallery）",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "0831068a5d5051c9": {
+    "url": "https://promptbuilder.cc/prompts/grok",
+    "title": "Grok Prompt Templates",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "5152ff61f32fdfdc": {
+    "url": "https://prompt-architects.com/blog/651-best-prompt-tools-for-grok-users-2026",
+    "title": "2026 Grok 提示词工具清单",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "4f3661a595576792": {
+    "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+    "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "4b512fbdde871c84": {
+    "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "title": "Introducing EmbeddingGemma for Biomedicine",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "624afa75f327c5f9": {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "title": "Advancing frontier cyber defense with Gemini Titanium",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "a1bd67d3452098ef": {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+    "title": "A more helpful creative agent in Google Flow",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "a97f5886210b8742": {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "first_seen": "2026-12-21",
+    "synced_feishu": false
+  },
+  "9c6854de6fe3a385": {
+    "url": "https://www.waytoagi.com/",
+    "title": "WaytoAGI 通往 AGI 之路",
+    "first_seen": "2026-12-21"
+  },
+  "83bcecc1dba422da": {
+    "url": "https://api-docs.deepseek.com/zh-cn/prompt-library/",
+    "title": "DeepSeek 官方提示词库",
+    "first_seen": "2026-12-21"
+  },
+  "1d7de6f0f30fead0": {
+    "url": "https://jimeng.jianying.com/",
+    "title": "即梦 AI（剪映旗下创意社区）",
+    "first_seen": "2026-12-21"
+  },
+  "53d77742aa5bd6fb": {
+    "url": "https://klingai.com/",
+    "title": "可灵 AI（Kling）视频创意广场",
+    "first_seen": "2026-12-21"
+  },
+  "e472e806ce2378d4": {
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+    "title": "Try your Google AI Ultra plan in eligible coding agents",
+    "first_seen": "2026-12-21"
+  },
+  "69748ed582278ac1": {
+    "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+    "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+    "first_seen": "2026-12-21"
+  },
+  "ee706ac258555a12": {
+    "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "first_seen": "2026-12-21"
+  },
+  "995fb32450b59999": {
+    "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+    "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "first_seen": "2026-12-21"
+  },
+  "a83e276b86e03943": {
+    "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+    "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+    "first_seen": "2026-12-21"
+  },
+  "bd62c0962c92f5ae": {
+    "url": "https://www.deepseek.com/",
+    "title": "DeepSeek 官方入口",
+    "first_seen": "2026-12-21"
+  },
+  "584e7ba9d674a1bd": {
+    "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+    "title": "Gemini 官方提示词指南与模板",
+    "first_seen": "2026-12-21"
+  },
+  "bdb380eae87b9c51": {
+    "url": "https://chat.qwen.ai/",
+    "title": "通义千问 Qwen Chat",
+    "first_seen": "2026-12-21"
+  },
+  "c40ed71a660b940a": {
+    "url": "https://hailuoai.com/",
+    "title": "海螺 AI（MiniMax 视频与语音）",
+    "first_seen": "2026-12-21"
+  },
+  "0a96d50363a5f979": {
+    "url": "https://www.liblib.art/",
+    "title": "LiblibAI 哩布哩布（视觉与工作流社区）",
+    "first_seen": "2026-12-21"
+  },
+  "1ca58951af11f15d": {
+    "url": "https://www.coze.cn/",
+    "title": "扣子 Coze（零代码 Agent 平台）",
+    "first_seen": "2026-12-21"
+  },
+  "adcb5ed933fa4e78": {
+    "url": "https://kimi.moonshot.cn/",
+    "title": "Kimi 智能助手",
+    "first_seen": "2026-12-21"
+  },
+  "adaee04581c79b00": {
+    "url": "https://metaso.cn/",
+    "title": "秘塔 AI 搜索",
+    "first_seen": "2026-12-21"
+  },
+  "0de0cdb55bcfb5ee": {
+    "url": "https://www.doubao.com/",
+    "title": "豆包（全能中文 AI 创作助手）",
+    "first_seen": "2026-12-21"
+  },
+  "60fbd69cf9831afe": {
+    "url": "https://www.aibase.com/zh",
+    "title": "AIbase 中文 AI 快讯与工具库",
+    "first_seen": "2026-12-21"
+  }
+}

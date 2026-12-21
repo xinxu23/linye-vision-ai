@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Linye Vision AI Hub — Bilingual (ZH/EN) AI Use Cases, New Model Tracker & Interactive Playbook Generator for Meta Muse, Gemini, Antigravity & Grok." />
+  <meta property="og:title" content="Linye Vision AI玩法站 · AI Hub" />
+  <meta property="og:description" content="每 6 小时巡检新模型动态 · 支持 Global / 中国精选双语地区切换 · 10 秒定制专属 AI 玩法配方。" />
+  <title>Linye Vision AI玩法站 — Meta Muse · Gemini · Antigravity · Grok</title>
+  <link rel="icon" type="image/png" href="./assets/icons/muse.png" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-muted: #f0efe9;
+      --ink: #111114;
+      --ink-2: #3f3f46;
+      --muted: #666670;
+      --muted-light: #8e8e98;
+      --border: rgba(17, 17, 20, 0.08);
+      --border-strong: rgba(17, 17, 20, 0.16);
+      --ring: #2563eb;
+
+      --muse-glow: rgba(225, 29, 72, 0.14);
+      --gemini-glow: rgba(59, 130, 246, 0.15);
+      --antigravity-glow: rgba(124, 58, 237, 0.15);
+      --grok-glow: rgba(24, 24, 27, 0.12);
+      --cn-glow: rgba(234, 88, 12, 0.14);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --shadow-xs: 0 1px 2px rgba(17, 17, 20, 0.04);
+      --shadow-sm: 0 4px 16px -2px rgba(17, 17, 20, 0.06), 0 1px 3px rgba(17, 17, 20, 0.04);
+      --shadow-md: 0 14px 36px -8px rgba(17, 17, 20, 0.10), 0 4px 12px -2px rgba(17, 17, 20, 0.04);
+      --shadow-lg: 0 24px 60px -12px rgba(17, 17, 20, 0.15);
+
+      --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient studio backdrop */
+    .ambient-bg { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+    .ambient-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(17, 17, 20, 0.065) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+    }
+    .aura { position: absolute; border-radius: 50%; filter: blur(88px); opacity: 0.42; will-change: transform; }
+    .aura-1 { width: 520px; height: 520px; top: -180px; left: -80px; background: radial-gradient(circle, #fecdd3 0%, transparent 70%); animation: floatAuraA 18s ease-in-out infinite alternate; }
+    .aura-2 { width: 560px; height: 560px; top: -210px; right: -100px; background: radial-gradient(circle, #bfdbfe 0%, #ddd6fe 45%, transparent 72%); animation: floatAuraB 22s ease-in-out infinite alternate; }
+    .aura-3 { width: 420px; height: 420px; top: 120px; left: 42%; background: radial-gradient(circle, #fef3c7 0%, transparent 72%); opacity: 0.34; animation: floatAuraA 26s ease-in-out infinite alternate-reverse; }
+    @keyframes floatAuraA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(36px, 24px, 0) scale(1.08); } }
+    @keyframes floatAuraB { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-40px, 28px, 0) scale(1.06); } }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 18px 20px 80px; }
+
+    /* Floating Frosted Nav Bar */
+    .navbar-wrap { position: sticky; top: 14px; z-index: 50; margin-bottom: 24px; }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px) saturate(1.6);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 1px 0 rgba(17, 17, 20, 0.04), 0 8px 28px -8px rgba(17, 17, 20, 0.08);
+      border-radius: var(--radius-pill);
+      transition: box-shadow 260ms var(--ease-smooth), background 260ms var(--ease-smooth);
+    }
+    .navbar.scrolled { background: rgba(255, 255, 255, 0.94); box-shadow: 0 1px 0 rgba(17, 17, 20, 0.06), 0 14px 36px -10px rgba(17, 17, 20, 0.13); }
+
+    .nav-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 720; font-size: 14.5px; letter-spacing: -0.02em; white-space: nowrap; }
+    .nav-logo { width: 30px; height: 30px; border-radius: 9px; overflow: hidden; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.18); border: 1px solid rgba(17, 17, 20, 0.08); flex-shrink: 0; transition: transform 320ms var(--ease-spring); }
+    .nav-brand:hover .nav-logo { transform: rotate(-6deg) scale(1.08); }
+    .nav-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Sliding Pill Tab Bar */
+    .nav-tabs { position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--radius-pill); background: rgba(17, 17, 20, 0.045); }
+    .tab-slider { position: absolute; top: 4px; left: 4px; height: calc(100% - 8px); background: #ffffff; border-radius: var(--radius-pill); box-shadow: 0 2px 8px rgba(17, 17, 20, 0.08), 0 1px 2px rgba(17, 17, 20, 0.04); transition: transform 360ms var(--ease-spring), width 360ms var(--ease-spring); pointer-events: none; z-index: 0; }
+    .tab-btn { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; color: var(--muted); padding: 7px 13px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 560; cursor: pointer; white-space: nowrap; transition: color 220ms var(--ease-smooth); }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn[aria-selected="true"] { color: var(--ink); font-weight: 640; }
+    .tab-badge { font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: var(--radius-pill); background: rgba(17, 17, 20, 0.06); color: var(--muted); transition: background 220ms var(--ease-smooth), color 220ms var(--ease-smooth); }
+    .tab-btn[aria-selected="true"] .tab-badge { background: var(--ink); color: #ffffff; }
+    .tab-badge.spark { background: linear-gradient(120deg, #e11d48, #7c3aed); color: #ffffff; }
+
+    .nav-actions { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Language / Region Switcher Pill */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 17, 20, 0.055);
+      border: 1px solid rgba(17, 17, 20, 0.05);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 200ms var(--ease-smooth), color 200ms var(--ease-smooth), box-shadow 200ms var(--ease-smooth);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .social-icon-group { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: var(--radius-pill); background: rgba(17, 17, 20, 0.045); }
+    .social-circle { width: 29px; height: 29px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; background: #ffffff; color: var(--ink); border: 1px solid var(--border); box-shadow: var(--shadow-xs); transition: transform 240ms var(--ease-spring), box-shadow 200ms var(--ease-smooth), background 200ms var(--ease-smooth), color 200ms var(--ease-smooth); }
+    .social-circle:hover { transform: translateY(-2px) scale(1.06); box-shadow: var(--shadow-sm); }
+    .social-circle.x:hover { background: #111114; color: #ffffff; border-color: #111114; }
+    .social-circle.xhs { color: #ff2442; }
+    .social-circle.xhs:hover { background: #ff2442; color: #ffffff; border-color: #ff2442; }
+    .social-circle.ig { color: #d62976; }
+    .social-circle.ig:hover { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%); color: #ffffff; border-color: transparent; }
+    .social-circle svg { width: 13.5px; height: 13.5px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 8px 13px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 560;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-smooth), background 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+    .btn:active { transform: scale(0.97); }
+    .btn-dark { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .btn-dark:hover { background: #27272a; border-color: #27272a; box-shadow: 0 6px 18px -4px rgba(17, 17, 20, 0.35); }
+    .btn-gradient { background: linear-gradient(120deg, #111114 0%, #312e81 55%, #1d4ed8 100%); color: #ffffff; border: none; box-shadow: 0 8px 22px -6px rgba(49, 46, 129, 0.45); }
+    .btn-gradient:hover { box-shadow: 0 12px 28px -6px rgba(49, 46, 129, 0.55); transform: translateY(-2px); }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 12px 0 28px; animation: fadeSlideUp 520ms var(--ease-spring) both; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-top-pills { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .live-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.88); border: 1px solid var(--border); box-shadow: var(--shadow-xs); font-size: 12.5px; font-weight: 550; color: var(--ink-2); }
+    .pulse-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #10b981; flex-shrink: 0; }
+    .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: rgba(16, 185, 129, 0.35); animation: pulseRing 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+    @keyframes pulseRing { 0% { transform: scale(0.65); opacity: 0.9; } 70%, 100% { transform: scale(1.8); opacity: 0; } }
+
+    .region-chip {
+      font-size: 11px;
+      font-weight: 680;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 99, 235, 0.1);
+      color: #1d4ed8;
+    }
+
+    .creator-socials { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; }
+    .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 600; text-decoration: none; background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border); color: var(--ink); box-shadow: var(--shadow-xs); transition: transform 240ms var(--ease-spring), box-shadow 220ms var(--ease-smooth), border-color 200ms var(--ease-smooth), background 200ms var(--ease-smooth), color 200ms var(--ease-smooth); }
+    .social-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .social-pill:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .social-pill.x:hover { background: #111114; color: #ffffff; border-color: #111114; }
+    .social-pill.xhs { border-color: rgba(255, 36, 66, 0.22); }
+    .social-pill.xhs .xhs-dot { display: inline-flex; align-items: center; justify-content: center; padding: 1px 5px; border-radius: 5px; background: #ff2442; color: #ffffff; font-size: 10px; font-weight: 750; line-height: 1.3; }
+    .social-pill.xhs:hover { background: #ff2442; color: #ffffff; border-color: #ff2442; }
+    .social-pill.xhs:hover .xhs-dot { background: #ffffff; color: #ff2442; }
+    .social-pill.ig { border-color: rgba(221, 42, 123, 0.22); }
+    .social-pill.ig svg { color: #dd2a7b; }
+    .social-pill.ig:hover { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%); color: #ffffff; border-color: transparent; }
+    .social-pill.ig:hover svg { color: #ffffff; }
+    .social-stat { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: var(--radius-pill); background: rgba(255, 36, 66, 0.09); color: #e11d48; }
+    .social-pill.xhs:hover .social-stat { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    .follow-any-hint { font-size: 12px; color: var(--muted-light); }
+
+    .hero h1 { margin: 0 auto 12px; max-width: 800px; font-size: clamp(28px, 4.3vw, 44px); font-weight: 760; line-height: 1.18; letter-spacing: -0.035em; color: var(--ink); }
+    .hero-accent { background: linear-gradient(120deg, #e11d48 0%, #7c3aed 52%, #2563eb 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-sub { margin: 0 auto 24px; max-width: 650px; font-size: 15.5px; color: var(--muted); line-height: 1.65; }
+
+    /* Breaking News Ticker Bar */
+    .breaking-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 auto 18px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(255, 241, 242, 0.9) 0%, rgba(255, 255, 255, 0.92) 45%, rgba(239, 246, 255, 0.9) 100%);
+      border: 1px solid rgba(225, 29, 72, 0.18);
+      box-shadow: var(--shadow-xs);
+      text-align: left;
+    }
+
+    .breaking-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .breaking-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(120deg, #e11d48, #7c3aed);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .breaking-link {
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 620;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breaking-link:hover { text-decoration: underline; }
+
+    /* 4-Tool Showcase Dock */
+    .tool-dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; text-align: left; }
+    .dock-card { position: relative; display: flex; align-items: center; gap: 13px; padding: 14px 15px; border-radius: var(--radius-md); background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border); box-shadow: var(--shadow-xs); cursor: pointer; transition: transform 300ms var(--ease-spring), box-shadow 260ms var(--ease-smooth), border-color 240ms var(--ease-smooth), background 240ms var(--ease-smooth); overflow: hidden; }
+    .dock-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); background: #ffffff; }
+    .dock-card[data-tool="muse"]:hover, .dock-card[data-tool="muse"].active { border-color: rgba(225, 29, 72, 0.35); box-shadow: 0 14px 32px -10px var(--muse-glow), 0 0 0 1px rgba(225, 29, 72, 0.16); }
+    .dock-card[data-tool="gemini"]:hover, .dock-card[data-tool="gemini"].active { border-color: rgba(37, 99, 235, 0.35); box-shadow: 0 14px 32px -10px var(--gemini-glow), 0 0 0 1px rgba(37, 99, 235, 0.16); }
+    .dock-card[data-tool="antigravity"]:hover, .dock-card[data-tool="antigravity"].active { border-color: rgba(124, 58, 237, 0.35); box-shadow: 0 14px 32px -10px var(--antigravity-glow), 0 0 0 1px rgba(124, 58, 237, 0.16); }
+    .dock-card[data-tool="grok"]:hover, .dock-card[data-tool="grok"].active { border-color: rgba(24, 24, 27, 0.35); box-shadow: 0 14px 32px -10px var(--grok-glow), 0 0 0 1px rgba(24, 24, 27, 0.16); }
+    .dock-icon { transition: transform 360ms var(--ease-spring); }
+    .dock-card:hover .dock-icon { transform: scale(1.09) rotate(-4deg); }
+    .dock-info { min-width: 0; flex: 1; }
+    .dock-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .dock-name { font-size: 14.5px; font-weight: 680; color: var(--ink); letter-spacing: -0.01em; }
+    .dock-count { font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--surface-muted); color: var(--muted); }
+    .dock-desc { margin: 2px 0 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Brand Icon Tiles */
+    .brand-tile { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+    .brand-tile.muse { background: #faf7f2; border: 1px solid rgba(225, 29, 72, 0.14); box-shadow: 0 3px 10px -2px rgba(225, 29, 72, 0.18); }
+    .brand-tile.muse img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-tile.gemini { background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%); border: 1px solid rgba(59, 130, 246, 0.18); box-shadow: 0 3px 10px -2px rgba(59, 130, 246, 0.18); }
+    .brand-tile.antigravity { background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%); border: 1px solid rgba(124, 58, 237, 0.16); box-shadow: 0 3px 10px -2px rgba(124, 58, 237, 0.16); }
+    .brand-tile.grok { background: linear-gradient(145deg, #27272a 0%, #09090b 100%); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 4px 12px -2px rgba(17, 17, 20, 0.28); }
+    .brand-tile.cn_pick { background: linear-gradient(135deg, #fff1f2 0%, #ffedd5 100%); border: 1px solid rgba(234, 88, 12, 0.22); box-shadow: 0 3px 10px -2px rgba(234, 88, 12, 0.18); }
+    .pill-icon { border-radius: 6px !important; box-shadow: none !important; }
+
+    /* Filter Toolbar */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 22px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border); box-shadow: var(--shadow-xs); }
+    .filter-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .filter-pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border); background: #ffffff; color: var(--ink-2); border-radius: var(--radius-pill); padding: 6px 13px 6px 9px; min-height: 36px; font-size: 13px; font-weight: 560; cursor: pointer; transition: transform 220ms var(--ease-spring), background 200ms var(--ease-smooth), color 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth), box-shadow 220ms var(--ease-smooth); }
+    .filter-pill.plain { padding-left: 14px; }
+    .filter-pill:hover { transform: translateY(-1px); border-color: var(--border-strong); color: var(--ink); box-shadow: var(--shadow-xs); }
+    .filter-pill:active { transform: scale(0.97); }
+    .filter-pill.active { background: var(--ink); color: #ffffff; border-color: var(--ink); box-shadow: 0 6px 16px -4px rgba(17, 17, 20, 0.28); }
+
+    .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; min-width: 240px; }
+    .select-pill { border: 1px solid var(--border); background: #ffffff; border-radius: var(--radius-pill); padding: 7px 14px; min-height: 36px; font-size: 13px; font-weight: 540; cursor: pointer; color: var(--ink-2); }
+    .search-wrap { position: relative; flex: 1; max-width: 280px; min-width: 180px; }
+    .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted-light); pointer-events: none; }
+    .search-wrap input { width: 100%; border: 1px solid var(--border); background: #ffffff; border-radius: var(--radius-pill); padding: 8px 34px 8px 36px; min-height: 36px; font-size: 13px; transition: border-color 200ms var(--ease-smooth), box-shadow 200ms var(--ease-smooth); }
+    .search-wrap input:focus { border-color: rgba(37, 99, 235, 0.45); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); outline: none; }
+    .kbd-hint { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 600; color: var(--muted-light); border: 1px solid var(--border); background: var(--bg); border-radius: 5px; padding: 0 5px; line-height: 18px; pointer-events: none; }
+
+    /* Resource Bento Cards + Preview Window */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .resource-card {
+      --mx: 50%; --my: 50%; --card-glow: rgba(37, 99, 235, 0.08);
+      position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      padding: 20px; border-radius: var(--radius-md); background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border); box-shadow: var(--shadow-xs); overflow: hidden; opacity: 0;
+      animation: cardReveal 440ms var(--ease-spring) calc(var(--i, 0) * 42ms) forwards;
+      transition: transform 300ms var(--ease-spring), box-shadow 260ms var(--ease-smooth), border-color 240ms var(--ease-smooth), background 240ms var(--ease-smooth);
+    }
+    .resource-card[data-tool="muse"] { --card-glow: rgba(225, 29, 72, 0.09); }
+    .resource-card[data-tool="gemini"] { --card-glow: rgba(37, 99, 235, 0.09); }
+    .resource-card[data-tool="antigravity"] { --card-glow: rgba(124, 58, 237, 0.09); }
+    .resource-card[data-tool="grok"] { --card-glow: rgba(24, 24, 27, 0.07); }
+    .resource-card[data-tool="cn_pick"] { --card-glow: rgba(234, 88, 12, 0.09); }
+    .resource-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(360px circle at var(--mx) var(--my), var(--card-glow), transparent 65%); opacity: 0; transition: opacity 260ms var(--ease-smooth); pointer-events: none; }
+    .resource-card:hover::before { opacity: 1; }
+    .resource-card:hover { transform: translateY(-4px); background: #ffffff; border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    @keyframes cardReveal { from { opacity: 0; transform: translateY(16px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .card-head { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .card-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .card-icon { transition: transform 320ms var(--ease-spring); }
+    .resource-card:hover .card-icon { transform: scale(1.08) rotate(-3deg); }
+    .card-meta-stack { display: flex; flex-direction: column; min-width: 0; }
+    .tool-row { display: inline-flex; align-items: center; gap: 6px; }
+    .tool-name-label { font-size: 12.5px; font-weight: 660; color: var(--ink); line-height: 1.25; }
+    .breaking-tag { font-size: 10px; font-weight: 750; padding: 1px 6px; border-radius: var(--radius-pill); background: linear-gradient(120deg, #e11d48, #7c3aed); color: #ffffff; letter-spacing: 0.03em; }
+    .cn-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: var(--radius-pill); background: #fff7ed; color: #c2410c; border: 1px solid rgba(234, 88, 12, 0.22); }
+    .kind-chip { display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 560; color: var(--muted); }
+    .card-tools { display: inline-flex; align-items: center; gap: 2px; }
+
+    .icon-btn { width: 32px; height: 32px; border-radius: 9px; border: none; background: transparent; color: var(--muted-light); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 180ms var(--ease-smooth), color 180ms var(--ease-smooth), transform 240ms var(--ease-spring); }
+    .icon-btn:hover { background: var(--surface-muted); color: var(--ink); }
+    .icon-btn.bookmarked { color: #f59e0b; }
+    .icon-btn.pop { animation: popScale 360ms var(--ease-spring); }
+    @keyframes popScale { 0% { transform: scale(1); } 45% { transform: scale(1.36); } 100% { transform: scale(1); } }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    .card-body { position: relative; z-index: 1; }
+    .card-title { margin: 0 0 6px; font-size: 16px; font-weight: 680; line-height: 1.38; letter-spacing: -0.015em; color: var(--ink); }
+    .card-desc { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.58; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Mini-Browser Preview Window */
+    .card-preview { position: relative; z-index: 1; margin-top: 13px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(17, 17, 20, 0.08); background: var(--surface-muted); cursor: pointer; transition: border-color 220ms var(--ease-smooth), box-shadow 240ms var(--ease-smooth); }
+    .card-preview:hover { border-color: var(--border-strong); box-shadow: 0 6px 18px -6px rgba(17, 17, 20, 0.14); }
+    .preview-chrome { display: flex; align-items: center; gap: 5px; padding: 6px 9px; background: rgba(255, 255, 255, 0.88); border-bottom: 1px solid rgba(17, 17, 20, 0.06); }
+    .chrome-dot { width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8; }
+    .chrome-dot:nth-child(1) { background: #fca5a5; }
+    .chrome-dot:nth-child(2) { background: #fcd34d; }
+    .chrome-dot:nth-child(3) { background: #86efac; }
+    .chrome-url { margin-left: 4px; font-size: 10.5px; color: var(--muted-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .preview-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(110deg, #eeede8 30%, #f7f6f2 50%, #eeede8 70%); background-size: 200% 100%; animation: shimmerBg 1.6s linear infinite; }
+    .preview-stage.loaded, .preview-stage.fallback { animation: none; background: #f4f3ef; }
+    @keyframes shimmerBg { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .preview-img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 320ms var(--ease-smooth), transform 420ms var(--ease-spring); }
+    .preview-stage.loaded .preview-img { opacity: 1; }
+    .card-preview:hover .preview-img { transform: scale(1.045); }
+    .preview-fallback { display: none; position: absolute; inset: 0; padding: 16px; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%); }
+    .preview-stage.fallback .preview-img { display: none; }
+    .preview-stage.fallback .preview-fallback { display: flex; }
+    .preview-overlay { position: absolute; inset: 0; background: rgba(17, 17, 20, 0.22); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 220ms var(--ease-smooth); pointer-events: none; }
+    .card-preview:hover .preview-overlay { opacity: 1; }
+    .preview-overlay-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.94); color: var(--ink); font-size: 12px; font-weight: 640; box-shadow: var(--shadow-sm); transform: translateY(4px); transition: transform 260ms var(--ease-spring); }
+    .card-preview:hover .preview-overlay-pill { transform: translateY(0); }
+
+    .card-foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(17, 17, 20, 0.06); }
+    .host-tag { font-size: 12px; color: var(--muted-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 48%; }
+    .foot-actions { display: inline-flex; align-items: center; gap: 6px; }
+    .preview-mini-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: #ffffff; color: var(--ink-2); font-size: 12.5px; font-weight: 560; padding: 5px 10px; border-radius: var(--radius-pill); cursor: pointer; transition: background 180ms var(--ease-smooth), border-color 180ms var(--ease-smooth), color 180ms var(--ease-smooth); }
+    .preview-mini-btn:hover { border-color: var(--border-strong); background: var(--surface-muted); color: var(--ink); }
+    .visit-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 620; color: var(--ink); text-decoration: none; padding: 5px 11px; border-radius: var(--radius-pill); background: var(--surface-muted); transition: background 220ms var(--ease-smooth), color 220ms var(--ease-smooth), transform 260ms var(--ease-spring); }
+    .visit-link svg { width: 13px; height: 13px; transition: transform 260ms var(--ease-spring); }
+    .resource-card:hover .visit-link { background: var(--ink); color: #ffffff; }
+    .resource-card:hover .visit-link svg { transform: translate(2px, -2px); }
+
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 56px 20px; border-radius: var(--radius-md); background: var(--surface); border: 1px dashed var(--border-strong); color: var(--muted); }
+
+    /* Generator Panel */
+    .generator-shell { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; animation: fadeSlideUp 420ms var(--ease-spring) both; }
+    .gen-panel, .gen-output-card { background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+    .gen-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .gen-header h2 { margin: 0 0 4px; font-size: 19px; font-weight: 720; letter-spacing: -0.02em; }
+    .gen-header p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .quota-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 660; background: var(--surface-muted); color: var(--ink); border: 1px solid var(--border); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .quota-badge.pro { background: linear-gradient(120deg, #eff6ff, #f5f3ff); color: #5b21b6; border-color: rgba(124, 58, 237, 0.25); }
+    .quota-badge.low { background: #fff1f2; color: #be123c; border-color: rgba(225, 29, 72, 0.25); }
+
+    .step-group { margin-bottom: 18px; }
+    .step-label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 680; color: var(--ink-2); margin-bottom: 9px; }
+    .step-num { width: 20px; height: 20px; border-radius: 6px; background: var(--ink); color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .choice-btn { display: flex; align-items: center; gap: 8px; text-align: left; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: #ffffff; color: var(--ink-2); font-size: 13px; font-weight: 560; cursor: pointer; transition: transform 220ms var(--ease-spring), border-color 200ms var(--ease-smooth), background 200ms var(--ease-smooth), box-shadow 200ms var(--ease-smooth); }
+    .choice-btn:hover { transform: translateY(-1px); border-color: var(--border-strong); color: var(--ink); }
+    .choice-btn.selected { background: var(--ink); color: #ffffff; border-color: var(--ink); box-shadow: 0 6px 16px -6px rgba(17, 17, 20, 0.35); }
+    .tool-choice-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .niche-input { width: 100%; border: 1px solid var(--border-strong); background: #ffffff; border-radius: var(--radius-sm); padding: 10px 13px; font-size: 13.5px; }
+    .niche-input:focus { border-color: rgba(37, 99, 235, 0.5); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); outline: none; }
+    .gen-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .gen-cta-row .btn-gradient { flex: 1; min-height: 44px; font-size: 14.5px; font-weight: 650; }
+
+    .growth-box { margin-top: 18px; padding: 14px 16px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(245, 243, 255, 0.72)); border: 1px solid rgba(124, 58, 237, 0.16); display: grid; gap: 10px; }
+    .growth-box-head { font-size: 13px; font-weight: 680; color: var(--ink); }
+    .growth-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+    .growth-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .recipe-stream { animation: fadeSlideUp 420ms var(--ease-spring) both; }
+    .recipe-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #6d28d9; margin-bottom: 6px; }
+    .recipe-title { margin: 0 0 12px; font-size: 20px; font-weight: 740; line-height: 1.3; letter-spacing: -0.02em; }
+    .stack-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .stack-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 7px; border-radius: var(--radius-pill); background: #ffffff; border: 1px solid var(--border); font-size: 12.5px; font-weight: 620; color: var(--ink); box-shadow: var(--shadow-xs); }
+    .stack-badge.text-only { padding-left: 11px; }
+    .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg); margin-bottom: 15px; }
+    .pipe-step { font-size: 12.5px; font-weight: 580; padding: 5px 10px; border-radius: 8px; background: #ffffff; border: 1px solid var(--border); color: var(--ink); }
+    .pipe-arrow { color: var(--muted-light); font-weight: 600; font-size: 12px; }
+    .recipe-tip { padding: 11px 14px; border-radius: var(--radius-sm); background: rgba(17, 17, 20, 0.04); border-left: 3px solid var(--ink); font-size: 13.5px; color: var(--ink); margin-bottom: 16px; }
+    .prompt-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; background: #fcfcfb; margin-bottom: 16px; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; font-size: 12px; font-weight: 680; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .prompt-pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.2px; line-height: 1.62; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
+    .copy-btn.copied { background: #10b981; border-color: #10b981; color: #ffffff; }
+    .related-cases { display: grid; gap: 8px; margin-top: 10px; }
+    .related-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: #ffffff; border: 1px solid var(--border); text-decoration: none; color: var(--ink); transition: transform 220ms var(--ease-spring), border-color 200ms var(--ease-smooth); }
+    .related-item:hover { transform: translateX(3px); border-color: var(--border-strong); }
+
+    /* Unlocked Pro Vault */
+    .pro-vault { margin-top: 22px; padding: 22px 24px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(239, 246, 255, 0.78)); border: 1px solid rgba(59, 130, 246, 0.22); box-shadow: var(--shadow-sm); animation: fadeSlideUp 420ms var(--ease-spring) both; }
+    .pro-vault-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .pro-vault-head h3 { margin: 0; font-size: 17px; font-weight: 720; }
+    .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .vault-card { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .vault-card h4 { margin: 0 0 4px; font-size: 15px; font-weight: 680; }
+    .vault-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* Updates Timeline */
+    .section-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 24px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(245, 243, 255, 0.75) 100%); border: 1px solid var(--border); box-shadow: var(--shadow-xs); margin-bottom: 20px; animation: fadeSlideUp 420ms var(--ease-spring) both; }
+    .section-banner h2 { margin: 0 0 5px; font-size: 20px; font-weight: 720; letter-spacing: -0.02em; }
+    .section-banner p { margin: 0; font-size: 14px; color: var(--muted); }
+    .timeline { display: grid; gap: 12px; }
+    .timeline-card { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--radius-md); background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border); box-shadow: var(--shadow-xs); opacity: 0; animation: cardReveal 420ms var(--ease-spring) calc(var(--i, 0) * 40ms) forwards; transition: transform 260ms var(--ease-spring), border-color 220ms var(--ease-smooth), box-shadow 220ms var(--ease-smooth), background 220ms var(--ease-smooth); }
+    .timeline-card.is-breaking { border-color: rgba(225, 29, 72, 0.24); background: linear-gradient(90deg, rgba(255, 241, 242, 0.55), rgba(255, 255, 255, 0.92)); }
+    .timeline-card:hover { transform: translateX(4px); background: #ffffff; border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .timeline-content { flex: 1; min-width: 0; }
+    .timeline-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .timeline-tool { font-size: 12px; font-weight: 680; color: var(--ink); }
+    .timeline-date { font-size: 12px; color: var(--muted-light); font-variant-numeric: tabular-nums; }
+    .timeline-text { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+    .timeline-text a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+    .timeline-text a:hover { border-color: var(--ink); }
+
+    /* Footer */
+    .site-footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; color: var(--muted); }
+    .footer-brand { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 620; color: var(--ink); }
+    .footer-actions { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Modals */
+    dialog { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0; max-width: 460px; width: calc(100% - 32px); background: #ffffff; color: var(--ink); box-shadow: var(--shadow-lg); animation: modalIn 280ms var(--ease-spring); }
+    dialog.preview-dialog { max-width: 820px; width: calc(100% - 28px); }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    dialog::backdrop { background: rgba(17, 17, 20, 0.36); backdrop-filter: blur(4px); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+    .modal-head h2 { margin: 0; font-size: 16.5px; font-weight: 680; }
+    .modal-body { padding: 18px 22px; display: grid; gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 12.5px; font-weight: 620; color: var(--muted); }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 14px; background: #ffffff; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--border); background: var(--bg); }
+    .unlock-step-card { padding: 13px 14px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); font-size: 13px; color: var(--ink-2); display: grid; gap: 8px; }
+    .unlock-social-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .error-msg { margin: 0; font-size: 12.5px; color: #e11d48; font-weight: 560; min-height: 18px; }
+
+    .preview-modal-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius-pill); background: var(--surface-muted); }
+    .pm-tab { border: none; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .pm-tab.active { background: #ffffff; color: var(--ink); box-shadow: var(--shadow-xs); }
+    .pm-viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: var(--surface-muted); }
+    .pm-viewport img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pm-viewport iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
+    .pm-live-note { font-size: 12px; color: var(--muted); background: var(--bg); padding: 8px 12px; border-radius: var(--radius-sm); }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px) scale(0.96); background: var(--ink); color: #ffffff; padding: 10px 18px; border-radius: var(--radius-pill); font-size: 13.5px; font-weight: 560; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; z-index: 999; transition: opacity 240ms var(--ease-smooth), transform 320ms var(--ease-spring); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    .view-panel[hidden] { display: none; }
+
+    @media (max-width: 980px) {
+      .tool-dock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .generator-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .navbar { flex-wrap: wrap; border-radius: var(--radius-md); padding: 10px; }
+      .nav-tabs { order: 3; width: 100%; justify-content: space-between; }
+      .tab-btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12.5px; }
+      .hero { padding-top: 6px; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 12px 14px 64px; }
+      .tool-dock, .cards-grid, .choice-grid, .field-row { grid-template-columns: 1fr; }
+      .breaking-bar { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Floating Glass Navigation -->
+    <header class="navbar-wrap">
+      <div class="navbar" id="navbar">
+        <a class="nav-brand" href="#top" id="brandHome">
+          <span class="nav-logo"><img src="./assets/icons/muse.png" alt="Linye Vision" /></span>
+          <span id="navBrandText">Linye Vision AI玩法站</span>
+        </a>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Main navigation" id="mainTabs">
+          <span class="tab-slider" id="tabSlider" aria-hidden="true"></span>
+          <button type="button" class="tab-btn" role="tab" id="tab-intel" aria-selected="true" aria-controls="panel-intel" data-tab="intel">
+            <span data-i18n="tab_intel">精选案例库</span>
+            <span class="tab-badge" id="badgeIntel">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-generator" aria-selected="false" aria-controls="panel-generator" data-tab="generator">
+            <span data-i18n="tab_generator">玩法配方生成器</span>
+            <span class="tab-badge spark" data-i18n="tab_custom_badge">定制</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-updates" aria-selected="false" aria-controls="panel-updates" data-tab="updates">
+            <span data-i18n="tab_updates">最新动态</span>
+            <span class="tab-badge" id="badgeUpdates">0</span>
+          </button>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Region and Language">
+            <button type="button" class="lang-btn active" data-lang="zh" title="中文 · Global + 中国精选">中</button>
+            <button type="button" class="lang-btn" data-lang="en" title="English · Global Edition">EN</button>
+          </div>
+          <div class="social-icon-group" aria-label="Creator Social Links">
+            <a class="social-circle x" href="https://x.com/isxylawander" target="_blank" rel="noopener noreferrer" title="X (@isxylawander)" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-circle xhs" href="https://xhslink.com/o/5iGSrRdwjjI" target="_blank" rel="noopener noreferrer" title="小红书 / RedNote (3.6万赞藏)" aria-label="RedNote">
+              <span style="font-size:11px;font-weight:800;line-height:1;">红</span>
+            </a>
+            <a class="social-circle ig" href="https://www.instagram.com/xylaaaa233/reels/?hl=en" target="_blank" rel="noopener noreferrer" title="Instagram (@xylaaaa233)" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+          <button type="button" class="btn btn-dark" id="btnShare">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span data-i18n="share_btn_short">分享 +5</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-top-pills">
+        <div class="live-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="liveStatusText"></span>
+          <span class="region-chip" id="regionChip">Global + 中国精选</span>
+        </div>
+        <div class="creator-socials" aria-label="Follow Creator">
+          <a class="social-pill x" id="heroXLink" href="https://x.com/isxylawander" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X · @isxylawander</span>
+          </a>
+          <a class="social-pill xhs" id="heroXhsLink" href="https://xhslink.com/o/5iGSrRdwjjI" target="_blank" rel="noopener noreferrer">
+            <span class="xhs-dot" id="xhsLabelDot">小红书</span>
+            <span id="xhsHomeText">主页</span>
+            <span class="social-stat" id="xhsStatText">3.6万赞藏</span>
+          </a>
+          <a class="social-pill ig" id="heroIgLink" href="https://www.instagram.com/xylaaaa233/reels/?hl=en" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>INS · @xylaaaa233</span>
+          </a>
+          <span class="follow-any-hint" data-i18n="follow_any_hint">· 任意 Follow 拿粉丝暗号</span>
+        </div>
+      </div>
+
+      <h1 id="heroTitle"></h1>
+      <p class="hero-sub" id="heroSub"></p>
+
+      <!-- Breaking New Model Release Spotlight Bar -->
+      <div class="breaking-bar" id="breakingBar" hidden>
+        <div class="breaking-left">
+          <span class="breaking-pill" id="breakingLabel">NEW · 重磅动态</span>
+          <a class="breaking-link" id="breakingLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <button type="button" class="btn" id="btnViewAllUpdates" style="padding:5px 12px;min-height:30px;font-size:12px;"></button>
+      </div>
+
+      <!-- Interactive 4-Tool Showcase Dock -->
+      <div class="tool-dock" id="toolDock" aria-label="Featured AI Tools"></div>
+    </section>
+
+    <!-- PANEL 1: CURATED CASES & RESOURCES -->
+    <main id="panel-intel" class="view-panel" role="tabpanel" aria-labelledby="tab-intel">
+      <section class="toolbar" id="filterBar" aria-label="Filter and Search">
+        <div class="filter-pills" id="toolFilters" role="group"></div>
+
+        <div class="toolbar-right">
+          <label for="kindFilter" class="sr-only">Filter by type</label>
+          <select id="kindFilter" class="select-pill"></select>
+
+          <button type="button" class="filter-pill plain" id="bookmarkFilterBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span data-i18n="saved_btn">我的收藏</span> <span id="bookmarkCountText">0</span>
+          </button>
+
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <label for="searchInput" class="sr-only">Search</label>
+            <input id="searchInput" type="search" />
+            <span class="kbd-hint" aria-hidden="true">/</span>
+          </div>
+
+          <button type="button" class="btn" id="btnAdd">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="add_btn">私藏</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="cards-grid" id="cardGrid" aria-live="polite"></div>
+    </main>
+
+    <!-- PANEL 2: INTERACTIVE AI PLAYBOOK GENERATOR -->
+    <section id="panel-generator" class="view-panel" role="tabpanel" aria-labelledby="tab-generator" hidden>
+      <div class="generator-shell">
+        <div class="gen-panel">
+          <div class="gen-header">
+            <div>
+              <h2 data-i18n="gen_title">定制你的专属 AI 玩法配方</h2>
+              <p data-i18n="gen_sub">选出你最关注的方向与目标，10 秒生成可直接执行的组合链路与 Prompt。</p>
+            </div>
+            <span class="quota-badge" id="quotaBadge"></span>
+          </div>
+
+          <div class="step-group">
+            <div class="step-label"><span class="step-num">1</span> <span data-i18n="step1">你更关注哪个创作 / 业务方向？</span></div>
+            <div class="choice-grid" id="directionChoices"></div>
+          </div>
+
+          <div class="step-group">
+            <div class="step-label"><span class="step-num">2</span> <span data-i18n="step2">当前最想优先解决什么问题？</span></div>
+            <div class="choice-grid" id="goalChoices"></div>
+          </div>
+
+          <div class="step-group">
+            <div class="step-label"><span class="step-num">3</span> <span data-i18n="step3">偏好工具（可选）</span></div>
+            <div class="tool-choice-row" id="genToolChoices"></div>
+          </div>
+
+          <div class="step-group" style="margin-bottom:0;">
+            <label class="step-label" for="nicheInput"><span class="step-num">4</span> <span data-i18n="step4">你的细分领域 / 产品关键词（可选，自动填入 Prompt）</span></label>
+            <input id="nicheInput" class="niche-input" type="text" />
+          </div>
+
+          <div class="gen-cta-row">
+            <button type="button" class="btn btn-gradient" id="btnGenerate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span data-i18n="gen_cta">生成我的专属 AI 玩法配方</span>
+            </button>
+          </div>
+
+          <div class="growth-box" id="growthBox">
+            <div class="growth-box-head"><span id="growthBoxTitle"></span></div>
+            <p id="growthBoxDesc"></p>
+            <div class="growth-actions">
+              <button type="button" class="btn" id="btnGenShare">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span data-i18n="share_bonus_btn">分享本站 (+5 额度)</span>
+              </button>
+              <button type="button" class="btn btn-dark" id="btnOpenUnlock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                <span data-i18n="unlock_pro_btn">输入粉丝暗号解锁 Pro</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gen-output-card" id="recipeOutput" aria-live="polite"></div>
+      </div>
+
+      <!-- Unlocked Pro Vault -->
+      <div class="pro-vault" id="proVault" hidden>
+        <div class="pro-vault-head">
+          <div>
+            <span class="recipe-eyebrow" data-i18n="vault_eyebrow">PRO 粉丝隐藏资料包 · 已解锁</span>
+            <h3 data-i18n="vault_title">海外社媒营销与效率自动化 — 完整 5 大实战 SOP</h3>
+          </div>
+          <span class="quota-badge pro" data-i18n="vault_badge">无限生成已激活</span>
+        </div>
+        <div class="vault-grid" id="proVaultGrid"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: LATEST UPDATES TIMELINE -->
+    <section id="panel-updates" class="view-panel" role="tabpanel" aria-labelledby="tab-updates" hidden>
+      <div class="section-banner">
+        <div>
+          <h2 data-i18n="updates_title">前沿动态与新模型追踪</h2>
+          <p data-i18n="updates_sub">每 6 小时自动巡检官方 AI 博客与开源发布，重磅新模型自动置顶标注。</p>
+        </div>
+        <div class="filter-pills" id="newsFilters" role="group"></div>
+      </div>
+
+      <div class="timeline" id="timelineList"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="brand-tile muse pill-icon" style="width:22px;height:22px;"><img src="./assets/icons/muse.png" alt="" /></span>
+        <span id="footerSiteName">Linye Vision AI玩法站</span>
+        <span style="font-weight:400;color:var(--muted);">· Curated by</span>
+        <a href="https://x.com/isxylawander" target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border-strong);">@isxylawander</a>
+        <span style="font-weight:400;color:var(--muted);" id="footerCadence">· 每 6 小时巡检新模型</span>
+      </div>
+      <div class="footer-actions">
+        <a class="btn" href="https://x.com/isxylawander" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X
+        </a>
+        <a class="btn" href="https://xhslink.com/o/5iGSrRdwjjI" target="_blank" rel="noopener noreferrer" style="color:#e11d48;" id="footerXhsBtn">小红书 · 3.6万赞藏</a>
+        <a class="btn" href="https://www.instagram.com/xylaaaa233/reels/?hl=en" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#dd2a7b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <button type="button" class="btn" id="btnExport" data-i18n="export_btn">导出收藏</button>
+        <button type="button" class="btn" id="btnFooterShare" data-i18n="share_bonus_btn">分享本站 (+5 额度)</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add Personal Resource Modal -->
+  <dialog id="addModal" aria-labelledby="addModalTitle">
+    <form method="dialog" id="addForm">
+      <div class="modal-head">
+        <h2 id="addModalTitle" data-i18n="add_modal_title">添加私人收藏资源</h2>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field-row">
+          <div class="field">
+            <label for="fTool" data-i18n="field_tool">所属工具</label>
+            <select id="fTool" required>
+              <option value="muse">Meta Muse</option>
+              <option value="gemini">Gemini</option>
+              <option value="antigravity">Antigravity</option>
+              <option value="grok">Grok</option>
+              <option value="cn_pick">中国好玩 / CN Picks</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fKind" data-i18n="field_kind">资源类型</label>
+            <select id="fKind" required>
+              <option value="案例库">案例库 / Showcase</option>
+              <option value="资讯">资讯 / News</option>
+              <option value="提示词">提示词 / Prompts</option>
+              <option value="工具">工具 / Tools</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fName" data-i18n="field_name">标题</label>
+          <input id="fName" type="text" required />
+        </div>
+        <div class="field">
+          <label for="fUrl">URL</label>
+          <input id="fUrl" type="url" required placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="fDesc" data-i18n="field_desc">一句话亮点</label>
+          <textarea id="fDesc" rows="3" required></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="cancelModalBtn" data-i18n="cancel">取消</button>
+        <button type="submit" class="btn btn-dark" data-i18n="save_local">保存到本地</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Passcode Unlock Modal -->
+  <dialog id="unlockModal" aria-labelledby="unlockModalTitle">
+    <form method="dialog" id="unlockForm">
+      <div class="modal-head">
+        <h2 id="unlockModalTitle" data-i18n="unlock_modal_title">解锁 Pro 无限额度 & 隐藏出海 SOP</h2>
+        <button type="button" class="icon-btn" id="closeUnlockBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="unlock-step-card">
+          <div id="unlockOpt1Text"></div>
+          <div><button type="button" class="btn" id="btnModalShare" style="width:100%;" data-i18n="unlock_opt1_btn">一键复制分享文案并领取 +5 额度</button></div>
+        </div>
+
+        <div class="unlock-step-card">
+          <div id="unlockOpt2Text"></div>
+          <div class="unlock-social-grid">
+            <a class="btn btn-dark" href="https://x.com/isxylawander" target="_blank" rel="noopener noreferrer" style="padding:7px 8px;font-size:12px;">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              X
+            </a>
+            <a class="btn" href="https://xhslink.com/o/5iGSrRdwjjI" target="_blank" rel="noopener noreferrer" style="padding:7px 8px;font-size:12px;background:#ff2442;color:#fff;border-color:#ff2442;" id="unlockXhsBtn">小红书</a>
+            <a class="btn" href="https://www.instagram.com/xylaaaa233/reels/?hl=en" target="_blank" rel="noopener noreferrer" style="padding:7px 8px;font-size:12px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff;border:none;">Instagram</a>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="passcodeInput" data-i18n="passcode_label">输入粉丝解锁暗号</label>
+          <input id="passcodeInput" type="text" autocomplete="off" />
+          <p class="error-msg" id="unlockError"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="cancelUnlockBtn" data-i18n="maybe_later">先逛逛</button>
+        <button type="submit" class="btn btn-gradient" data-i18n="verify_unlock">立即验证解锁</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Website Preview Lightbox Modal -->
+  <dialog id="previewModal" class="preview-dialog" aria-labelledby="previewModalTitle">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <span id="pmBrandIcon"></span>
+        <div style="min-width:0;">
+          <h2 id="previewModalTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Preview</h2>
+          <div id="pmHost" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+      </div>
+      <div style="display:inline-flex;align-items:center;gap:8px;">
+        <div class="preview-modal-tabs" role="tablist">
+          <button type="button" class="pm-tab active" id="pmTabShot" data-pm-mode="shot" data-i18n="pm_shot">网页快照</button>
+          <button type="button" class="pm-tab" id="pmTabLive" data-pm-mode="live" data-i18n="pm_live">页内预览</button>
+        </div>
+        <button type="button" class="icon-btn" id="closePreviewBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="pm-viewport" id="pmViewport"></div>
+      <div class="pm-live-note" id="pmLiveNote" hidden data-i18n="pm_live_note">提示：部分外部站点（如 GitHub、Medium）出于安全策略禁止 iframe 嵌入，如页面空白请直接点击下方「前往原站打开」。</div>
+      <p id="pmDesc" style="margin:0;font-size:14px;color:var(--ink-2);line-height:1.6;"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="pmCopyBtn" data-i18n="copy_link">复制链接</button>
+      <a class="btn btn-dark" id="pmVisitLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="visit_original">前往原站打开 ↗</a>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Auto-updated bilingual & multi-region data bundle -->
+  <script src="./data/workbench_data.js"></script>
+  <script>
+    (function () {
+      const SITE_CONFIG = {
+        siteNameZh: "Linye Vision AI玩法站",
+        siteNameEn: "Linye Vision AI Hub",
+        creatorHandle: "@isxylawander",
+        xUrl: "https://x.com/isxylawander",
+        xhsUrl: "https://xhslink.com/o/5iGSrRdwjjI",
+        igUrl: "https://www.instagram.com/xylaaaa233/reels/?hl=en",
+        proPasscode: "AI2027",
+        initialFreeQuota: 3,
+        shareBonusQuota: 5
+      };
+
+      const STORAGE_LANG_KEY = "linye_ai_lang_v1";
+      const STORAGE_CUSTOM_KEY = "linye_ai_custom_items_v1";
+      const STORAGE_BOOKMARKS_KEY = "linye_ai_bookmarks_v1";
+      const STORAGE_QUOTA_KEY = "linye_ai_quota_state_v1";
+
+      // Full ZH / EN Dictionary
+      const I18N = {
+        zh: {
+          page_title: "Linye Vision AI玩法站 — Meta Muse · Gemini · Antigravity · Grok",
+          brand_name: "Linye Vision AI玩法站",
+          tab_intel: "精选案例库",
+          tab_generator: "玩法配方生成器",
+          tab_custom_badge: "定制",
+          tab_updates: "最新动态",
+          share_btn_short: "分享 +5",
+          region_chip: "Global + 中国精选",
+          xhs_dot: "小红书",
+          xhs_home: "主页",
+          xhs_stat: "3.6万赞藏",
+          follow_any_hint: "· 任意 Follow 拿粉丝暗号",
+          hero_title_html: '把好用的 <span class="hero-accent">AI 玩法与案例</span> 装进一个站点',
+          hero_sub: "Linye Vision 每 6 小时巡检新模型与高价值案例，中国区自动为你融合 Global 前沿工具与国内好玩 AI 社区，点选即可抄作业。",
+          breaking_label: "NEW · 重磅动态",
+          view_all_updates: "查看全部动态 →",
+          all_tools: "全部工具",
+          all_kinds: "全部类型",
+          saved_btn: "我的收藏",
+          search_placeholder: "搜索 MCP、DeepSeek、案例、Prompt...",
+          add_btn: "私藏",
+          preview_btn: "预览",
+          open_btn: "打开资源",
+          zoom_preview: "放大预览",
+          fallback_hint: "点击打开预览或访问原站",
+          breaking_card_tag: "重磅",
+          cn_card_tag: "中国好玩",
+          empty_text: "暂时没有匹配的资源，换个关键词或筛选条件试试。",
+          reset_filters: "查看全部资源",
+          gen_title: "定制你的专属 AI 玩法配方",
+          gen_sub: "选出你最关注的方向与目标，10 秒生成可直接执行的组合链路与 Prompt。",
+          step1: "你更关注哪个创作 / 业务方向？",
+          step2: "当前最想优先解决什么问题？",
+          step3: "偏好工具（可选）",
+          step4: "你的细分领域 / 产品关键词（可选，自动填入 Prompt）",
+          niche_placeholder: "例如：独立开发、AI 科普、美妆出海、跨境家居、个人 IP...",
+          auto_stack: "自动推荐组合",
+          gen_cta: "生成我的专属 AI 玩法配方",
+          share_bonus_btn: "分享本站 (+5 额度)",
+          unlock_pro_btn: "输入粉丝暗号解锁 Pro",
+          quota_pro: "PRO 无限额度 · 已解锁",
+          quota_left: (r, m) => `剩余额度 ${r}/${m}`,
+          growth_title_free: "想要更多生成额度 & 隐藏出海 SOP 包？",
+          growth_desc_free: "分享本站给好友立刻获得 <strong>+5 次生成额度</strong>；任意关注我的 <strong>X / 小红书 / Instagram</strong> 即可查看粉丝暗号，永久解锁<strong>无限次生成 + 完整《海外社媒增长 5 大自动化 SOP》</strong>。",
+          growth_title_pro: "你已解锁 Pro 粉丝全部权益",
+          growth_desc_pro: "感谢关注 <strong>X / 小红书 / Instagram</strong>！你现在享有无限次定制配方生成，下方已为你展开完整《海外社媒增长 5 大自动化 SOP》。",
+          recipe_eyebrow: "为你实时匹配的专属玩法配方",
+          recipe_tip_label: "实战切入点：",
+          recipe_prompt_label: "专属可直接复制 Prompt",
+          copy_prompt_btn: "一键复制 Prompt",
+          copied_label: "已复制",
+          related_label: "推荐配套案例（直接抄作业）",
+          open_short: "打开 ↗",
+          copy_full_recipe: "复制完整配方笔记",
+          share_recipe_btn: "分享配方 (+5 额度)",
+          vault_eyebrow: "PRO 粉丝隐藏资料包 · 已解锁",
+          vault_title: "海外社媒营销与效率自动化 — 完整 5 大实战 SOP",
+          vault_badge: "无限生成已激活",
+          vault_copy_btn: "复制实战 Prompt 模板",
+          updates_title: "前沿动态与新模型追踪",
+          updates_sub: "每 6 小时自动巡检官方 AI 博客与开源发布，重磅新模型自动置顶标注。",
+          footer_cadence: "· 每 6 小时巡检新模型",
+          footer_xhs: "小红书 · 3.6万赞藏",
+          export_btn: "导出收藏",
+          add_modal_title: "添加私人收藏资源",
+          field_tool: "所属工具",
+          field_kind: "资源类型",
+          field_name: "标题",
+          field_desc: "一句话亮点",
+          cancel: "取消",
+          save_local: "保存到本地",
+          unlock_modal_title: "解锁 Pro 无限额度 & 隐藏出海 SOP",
+          unlock_opt1_html: "<strong>方式 1：免费分享立即加额度</strong> — 把网站分享给好友，立刻 <strong>+5 次</strong>定制生成额度。",
+          unlock_opt1_btn: "一键复制分享文案并领取 +5 额度",
+          unlock_opt2_html: "<strong>方式 2：任意关注 1 个账号拿粉丝暗号</strong> — 关注我的 <strong>X / 小红书 / Instagram</strong>（任意 Follow 即可）查看置顶或简介暗号，永久解锁<strong>无限次生成 + 完整出海 5 大 SOP</strong>。",
+          unlock_xhs_btn: "小红书",
+          passcode_label: "输入粉丝解锁暗号",
+          passcode_placeholder: "输入暗号（不区分大小写）",
+          maybe_later: "先逛逛",
+          verify_unlock: "立即验证解锁",
+          pm_shot: "网页快照",
+          pm_live: "页内预览",
+          pm_live_note: "提示：部分外部站点（如 GitHub、Medium）出于安全策略禁止 iframe 嵌入，如页面空白请直接点击下方「前往原站打开」。",
+          copy_link: "复制链接",
+          visit_original: "前往原站打开 ↗",
+          kinds: { "案例库": "案例库", "资讯": "资讯", "提示词": "提示词", "工具": "工具" },
+          live_status: (ts, n) => ts ? `每 6 小时巡检新模型 · 最近同步 ${ts} · 共 ${n} 条` : `每 6 小时巡检新模型 · 共收录 ${n} 条精选`
+        },
+        en: {
+          page_title: "Linye Vision AI Hub — Meta Muse · Gemini · Antigravity · Grok",
+          brand_name: "Linye Vision AI Hub",
+          tab_intel: "Curated Hub",
+          tab_generator: "Playbook Builder",
+          tab_custom_badge: "Live",
+          tab_updates: "Model Radar",
+          share_btn_short: "Share +5",
+          region_chip: "Global Edition",
+          xhs_dot: "RedNote",
+          xhs_home: "Profile",
+          xhs_stat: "36k+ Likes",
+          follow_any_hint: "· Follow any to unlock Pro code",
+          hero_title_html: 'Your Curated <span class="hero-accent">AI Workflows & Model</span> Radar',
+          hero_sub: "Auto-scans new AI model releases every 6 hours. Explore Meta Muse, Gemini, Antigravity & Grok use cases, previews, and custom workflow recipes.",
+          breaking_label: "BREAKING",
+          view_all_updates: "All Releases →",
+          all_tools: "All Tools",
+          all_kinds: "All Types",
+          saved_btn: "Saved",
+          search_placeholder: "Search MCP, Agent, Prompts, Cases...",
+          add_btn: "Save URL",
+          preview_btn: "Preview",
+          open_btn: "Open",
+          zoom_preview: "Quick Preview",
+          fallback_hint: "Click to preview or visit site",
+          breaking_card_tag: "NEW",
+          cn_card_tag: "CN Pick",
+          empty_text: "No matching resources found. Try another keyword or reset filters.",
+          reset_filters: "Show All Resources",
+          gen_title: "Build Your Custom AI Playbook",
+          gen_sub: "Pick your focus and goal — get a ready-to-run tool stack, pipeline, and tailored prompt in 10 seconds.",
+          step1: "What's your main focus?",
+          step2: "What do you want to solve first?",
+          step3: "Preferred AI Tool (Optional)",
+          step4: "Your niche / product keyword (Optional, auto-filled into prompt)",
+          niche_placeholder: "e.g., Indie SaaS, AI Content, DTC E-commerce, DevTools...",
+          auto_stack: "Auto-match Stack",
+          gen_cta: "Generate My AI Playbook",
+          share_bonus_btn: "Share Site (+5 Quota)",
+          unlock_pro_btn: "Enter Fan Code for Pro",
+          quota_pro: "PRO Unlimited · Unlocked",
+          quota_left: (r, m) => `Quota ${r}/${m} left`,
+          growth_title_free: "Want unlimited generations & 5 Growth SOPs?",
+          growth_desc_free: "Share this hub with a friend for <strong>+5 instant generations</strong>, or follow any of my <strong>X / RedNote / Instagram</strong> profiles to grab the fan code and unlock <strong>Unlimited Pro + 5 Growth Automation SOPs</strong>.",
+          growth_title_pro: "Pro Unlimited Unlocked",
+          growth_desc_pro: "Thanks for following on <strong>X / RedNote / Instagram</strong>! Unlimited custom playbooks and all 5 Growth SOPs below are permanently unlocked.",
+          recipe_eyebrow: "CUSTOM PLAYBOOK MATCHED FOR YOU",
+          recipe_tip_label: "Actionable Edge: ",
+          recipe_prompt_label: "Ready-to-Copy Prompt",
+          copy_prompt_btn: "Copy Prompt",
+          copied_label: "Copied",
+          related_label: "Matched Curated Resources",
+          open_short: "Open ↗",
+          copy_full_recipe: "Copy Full Playbook",
+          share_recipe_btn: "Share (+5 Quota)",
+          vault_eyebrow: "PRO VAULT · UNLOCKED",
+          vault_title: "5 Global Social Growth & Automation SOPs",
+          vault_badge: "Unlimited Active",
+          vault_copy_btn: "Copy SOP Prompt",
+          updates_title: "Model Releases & AI Radar",
+          updates_sub: "Auto-scans official AI blogs & open-source releases every 6 hours. Major model drops are pinned automatically.",
+          footer_cadence: "· Auto-updated every 6h",
+          footer_xhs: "RedNote · 36k+",
+          export_btn: "Export Saved",
+          add_modal_title: "Save Custom Resource",
+          field_tool: "Tool",
+          field_kind: "Category",
+          field_name: "Title",
+          field_desc: "One-line takeaway",
+          cancel: "Cancel",
+          save_local: "Save Locally",
+          unlock_modal_title: "Unlock Pro Unlimited & Growth SOP Vault",
+          unlock_opt1_html: "<strong>Option 1: Share for Instant Quota</strong> — Share this hub with a friend and get <strong>+5</strong> custom generations right away.",
+          unlock_opt1_btn: "Copy Share Note & Claim +5 Quota",
+          unlock_opt2_html: "<strong>Option 2: Follow Any Channel for Fan Code</strong> — Follow on <strong>X / RedNote / Instagram</strong> to grab the pinned code and unlock <strong>Unlimited Pro + 5 Growth SOPs</strong>.",
+          unlock_xhs_btn: "RedNote",
+          passcode_label: "Enter Fan Passcode",
+          passcode_placeholder: "Enter code (case-insensitive)",
+          maybe_later: "Later",
+          verify_unlock: "Unlock Pro",
+          pm_shot: "Snapshot",
+          pm_live: "Live Frame",
+          pm_live_note: "Note: Some sites (like GitHub or Medium) block iframe embedding for security. Use 'Visit Original' below if blank.",
+          copy_link: "Copy Link",
+          visit_original: "Visit Original ↗",
+          kinds: { "案例库": "Showcase", "资讯": "News", "提示词": "Prompts", "工具": "Tools" },
+          live_status: (ts, n) => ts ? `Scans new models every 6h · Synced ${ts} · ${n} picks` : `Scans new models every 6h · ${n} curated picks`
+        }
+      };
+
+      const BRAND_META = {
+        muse: {
+          labelZh: "Meta Muse",
+          labelEn: "Meta Muse",
+          taglineZh: "自动化脚本与脑洞用例",
+          taglineEn: "Agent flows & creative demos",
+          iconHtml(size) {
+            return `<img src="./assets/icons/muse.png" alt="Meta Muse" width="${size}" height="${size}" loading="lazy" />`;
+          }
+        },
+        gemini: {
+          labelZh: "Gemini",
+          labelEn: "Gemini",
+          taglineZh: "多模态理解与本地化矩阵",
+          taglineEn: "Multimodal & long-context AI",
+          iconHtml(size) {
+            const s = Math.round(size * 0.64);
+            return `<svg width="${s}" height="${s}" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="gemGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38BDF8"/><stop offset="45%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs><path d="M14 1.5C14.7 8.4 19.6 13.3 26.5 14C19.6 14.7 14.7 19.6 14 26.5C13.3 19.6 8.4 14.7 1.5 14C8.4 13.3 13.3 8.4 14 1.5Z" fill="url(#gemGrad)"/></svg>`;
+          }
+        },
+        antigravity: {
+          labelZh: "Antigravity",
+          labelEn: "Antigravity",
+          taglineZh: "多 Agent 协同与 MCP 自动化",
+          taglineEn: "Multi-agent & MCP automation",
+          iconHtml(size) {
+            const s = Math.round(size * 0.66);
+            return `<svg width="${s}" height="${s}" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="agGradA" x1="4" y1="24" x2="22" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"/><stop offset="48%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient><linearGradient id="agGradB" x1="6" y1="22" x2="24" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#34A853"/><stop offset="100%" stop-color="#FBBC05"/></linearGradient></defs><path d="M14 3.2L24 23.6C24.4 24.4 23.6 25.2 22.8 24.7L14 19.4L5.2 24.7C4.4 25.2 3.6 24.4 4 23.6L14 3.2Z" fill="url(#agGradA)"/><circle cx="14" cy="14.5" r="2.7" fill="#FFFFFF"/><path d="M6.8 20.6C9.6 18.2 12.1 17.5 14 17.5C15.9 17.5 18.4 18.2 21.2 20.6" stroke="url(#agGradB)" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+          }
+        },
+        grok: {
+          labelZh: "Grok",
+          labelEn: "Grok",
+          taglineZh: "实时舆情与反向破局提示词",
+          taglineEn: "Real-time X pulse & sharp copy",
+          iconHtml(size) {
+            const s = Math.round(size * 0.62);
+            return `<svg width="${s}" height="${s}" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="9.2" stroke="#FFFFFF" stroke-width="2.5"/><path d="M7.5 22.5L21.5 5.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/><circle cx="18.2" cy="18.2" r="2" fill="#FFFFFF"/></svg>`;
+          }
+        },
+        cn_pick: {
+          labelZh: "中国好玩",
+          labelEn: "CN Picks",
+          taglineZh: "DeepSeek / 即梦 / 可灵 / WaytoAGI",
+          taglineEn: "Top Chinese AI creative hubs",
+          iconHtml(size) {
+            const s = Math.round(size * 0.62);
+            return `<svg width="${s}" height="${s}" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="cnGrad" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#E11D48"/></linearGradient></defs><path d="M14 2.5L17.4 9.5L25 10.6L19.5 16L20.8 23.6L14 20L7.2 23.6L8.5 16L3 10.6L10.6 9.5L14 2.5Z" fill="url(#cnGrad)"/></svg>`;
+          }
+        }
+      };
+
+      const CORE_TOOLS = ["muse", "gemini", "antigravity", "grok"];
+
+      const DEFAULT_NEWS = [
+        { tool: "antigravity", region: "global", text: "Remote Agents 逐步向更广泛层级开放，支持接入最新模型选择器与 MCP 联动。", text_en: "Antigravity Remote Agents expanding broadly with latest model selector & MCP integration.", date: "精选快照", breaking: false },
+        { tool: "muse", region: "global", text: "本地化/轻量化编程与执行 Agent 讨论度上升，重点关注跨工具自动流与网页诊断脚本。", text_en: "Meta Muse lightweight execution agents trending for cross-app workflows & diagnostics.", date: "精选快照", breaking: false },
+        { tool: "gemini", region: "global", text: "多模态理解、长上下文与语音/TTS 能力适合批量素材分析、视频切片与多语种本地化处理。", text_en: "Gemini multimodal + long-context + TTS excel at batch video localization & analysis.", date: "精选快照", breaking: false },
+        { tool: "grok", region: "global", text: "实时舆情检索、强约束改写与反向假设验证效率高，适合社媒评论痛点挖矿与钩子测试。", text_en: "Grok real-time X search & contrarian prompting speed up audience pain-point mining.", date: "精选快照", breaking: false }
+      ];
+
+      // Bilingual Recipe Generator Matrix
+      const DIRECTIONS = [
+        { id: "content", zh: "内容创作与涨粉", en: "Content & Audience Growth" },
+        { id: "overseas", zh: "海外社媒与出海增长", en: "Global Social & DTC Growth" },
+        { id: "automation", zh: "一人公司与效率自动化", en: "Solo Builder Automation" },
+        { id: "coding", zh: "Vibe Coding 与 Agent", en: "Vibe Coding & AI Agents" }
+      ];
+
+      const GOALS = [
+        { id: "hook", zh: "挖痛点找爆款选题", en: "Mine Pain Points & Viral Hooks" },
+        { id: "localize", zh: "多语种改写与内容矩阵", en: "Multi-Market Localization" },
+        { id: "workflow", zh: "自动化抓取与情报流", en: "Automated Radar & Workflows" },
+        { id: "tool", zh: "做个高转化引流小工具", en: "Build a Lead-Magnet Mini App" }
+      ];
+
+      const RECIPE_TEMPLATES = {
+        hook: {
+          defaultStack: ["grok", "gemini"],
+          zh: {
+            titleFn: (d, n) => `${n}「${d}」爆款痛点挖矿配方`,
+            pipeline: ["Grok 实时抓取真实吐槽", "聚类前 5 个高频痛点", "提炼反常识切入角度", "生成 10 条前 3 秒钩子脚本"],
+            tip: "别自嗨讲功能或大道理——把真实用户在评论区 / X / Reddit 的原话抱怨，直接变成前 3 秒痛点开场，完播率往往能翻倍。",
+            promptFn: (d, n, tools) => `你是一名深耕「${d}」领域的资深爆款策划，当前细分赛道是【${n}】。
+请结合 ${tools} 的优势，按以下 3 步帮我产出可直接开拍/发布的内容：
+
+1. 列出【${n}】受众在 X / Reddit / 小红书评论区最常吐槽的 5 个具体痛点（保留口语化情绪词，禁止官话）；
+2. 针对每个痛点，写 2 个反常识的前 3 秒开场 Hook（让人忍不住停下来看）；
+3. 为点击潜力最高的 1 个选题，输出「3 秒钩子 + 15 秒冲突证明 + 结尾自然引导关注」完整脚本。`
+          },
+          en: {
+            titleFn: (d, n) => `${n} · ${d} Viral Pain-Point Playbook`,
+            pipeline: ["Scan live complaints on X/Reddit", "Cluster top 5 recurring frustrations", "Flip into contrarian angles", "Draft 10 crisp 3-second hooks"],
+            tip: "Stop leading with product features. Turn verbatim user frustrations from comment sections directly into your opening 3-second hook.",
+            promptFn: (d, n, tools) => `You are a viral content strategist specializing in "${d}" for the niche [${n}].
+Using ${tools}, produce a ready-to-shoot content plan:
+
+1. Identify the top 5 specific frustrations [${n}] users complain about on X and Reddit (keep raw conversational phrasing);
+2. Write 2 scroll-stopping 3-second opening hooks per frustration (zero ad-speak);
+3. For the strongest angle, write a tight script: [3s Hook] → [15s Proof/Twist] → [Low-friction Follow CTA].`
+          }
+        },
+        localize: {
+          defaultStack: ["gemini", "grok"],
+          zh: {
+            titleFn: (d, n) => `${n}「${d}」多平台 / 多语种矩阵配方`,
+            pipeline: ["锁定一条已验证母稿", "按目标受众语境重写", "重构信任背书与 CTA", "一鱼多吃批量拆成图文/短帖/口播"],
+            tip: "做多平台或出海分发时千万别直译！德语/英语区先改信任背书（质保、对比数据），X 与小红书先改首句信息密度与节奏。",
+            promptFn: (d, n, tools) => `我正在做【${n}】（${d}），下面是一条已经跑通数据的母稿：
+[在这里粘贴你的原始文案/脚本]
+
+请使用 ${tools} 思维帮我做「母稿一鱼多吃」本土化重构：
+1. 输出 1 版适合 X (Twitter) 的英文原生 Thread（高密度、反套路、禁止翻译腔）；
+2. 输出 1 版适合短视频口播的节奏稿（标注每段时长与画面建议）；
+3. 重写 3 句不同风格的低压力 CTA（引导收藏、转发或点主页链接）。`
+          },
+          en: {
+            titleFn: (d, n) => `${n} · ${d} Multi-Market Content Matrix`,
+            pipeline: ["Lock 1 proven winning script", "Rewrite for native cultural context", "Adapt trust proof & CTA", "Repurpose into X Thread / Reels / Shorts"],
+            tip: "Never literally translate selling points across regions. Rebuild trust signals first (warranty/specs for DACH, proof/contrast for US).",
+            promptFn: (d, n, tools) => `I am growing [${n}] (${d}). Here is one proven base script:
+[Paste your original script/post]
+
+Using ${tools}, adapt this into a multi-channel matrix:
+1. A native, punchy X (Twitter) Thread with zero fluff;
+2. A Reels/TikTok spoken script with pacing cues & B-roll suggestions;
+3. 3 low-pressure CTAs tailored to drive saves, shares, and profile visits.`
+          }
+        },
+        workflow: {
+          defaultStack: ["antigravity", "muse"],
+          zh: {
+            titleFn: (d, n) => `${n}「${d}」高频情报与自动化流配方`,
+            pipeline: ["锁定 5 个高信噪比源", "每 6 小时增量抓取 + 去重", "自动识别重磅新模型", "零成本更新静态站点"],
+            tip: "不要试图硬扛反爬去抓所有平台！优先抓 GitHub Releases / 官方 RSS，用 SHA-256 去重后定时巡检，维护成本接近 0。",
+            promptFn: (d, n, tools) => `我想围绕【${n}】（${d}）搭建一条零维护的自动情报流，主力工具是 ${tools}。
+
+请帮我输出完整落地方案：
+1. 推荐 6 个高信噪比且易于结构化抓取的数据源（优先 GitHub 仓库、RSS、官方更新页）；
+2. 设计最小化的数据字段结构与「重大发布」关键词识别规则；
+3. 写一段 AI 自动摘要提示词，把每条新动态压缩成「一句话价值 + 适合谁用」。`
+          },
+          en: {
+            titleFn: (d, n) => `${n} · ${d} Automated Radar Pipeline`,
+            pipeline: ["Pick 5 high-signal feeds", "Poll every 6h + SHA-256 dedup", "Auto-flag major model drops", "Auto-deploy zero-cost static site"],
+            tip: "Skip brittle scrapers against anti-bot sites. Prioritize official RSS feeds & GitHub Releases with content-hash diffing so deploys only fire on real news.",
+            promptFn: (d, n, tools) => `Design a zero-maintenance automated intelligence pipeline for [${n}] (${d}) powered by ${tools}:
+
+1. Recommend 6 high-signal, structured sources (RSS, GitHub Releases, official changelogs);
+2. Define a minimal JSON schema and breaking-release detection keywords;
+3. Write a concise summarization prompt turning each new drop into a one-line practical takeaway.`
+          }
+        },
+        tool: {
+          defaultStack: ["muse", "antigravity"],
+          zh: {
+            titleFn: (d, n) => `${n}「${d}」互动式引流小工具配方`,
+            pipeline: ["找一个 10 秒出结果的刚需痛点", "单页 HTML 做出互动体验", "设置分享加额度 / 粉丝暗号解锁", "托管到 Cloudflare Pages 免费上线"],
+            tip: "比起发一篇纯文字干货，做一个能让粉丝「点 3 下立刻拿到专属结果」的轻量单页工具，收藏和转发率通常高 3–5 倍。",
+            promptFn: (d, n, tools) => `我想用 ${tools} 围绕【${n}】（${d}）做一个 0 后端成本的互动式单页引流工具，用来给我的 X / 小红书 / INS 主页涨粉。
+
+请帮我设计：
+1. 3 个最容易让【${n}】受众忍不住收藏转发的小工具点子（10 秒出结果、无需登录）；
+2. 选出最容易 1 小时做完的 1 个点子，写出页面模块结构与交互动效清单；
+3. 设计自然的分享裂变钩子与「置顶帖粉丝暗号」解锁权益。`
+          },
+          en: {
+            titleFn: (d, n) => `${n} · ${d} Interactive Lead-Magnet App`,
+            pipeline: ["Pick a 10-second instant-value problem", "Ship a sleek single-page HTML app", "Add Share-for-Quota & Fan Code unlock", "Host free on Cloudflare Pages"],
+            tip: "Interactive micro-tools that give visitors a tailored answer in 3 clicks get 3–5x more bookmarks and shares than static text threads.",
+            promptFn: (d, n, tools) => `Using ${tools}, help me design a zero-backend interactive single-page web tool for [${n}] (${d}) to grow my X & Instagram following:
+
+1. Propose 3 high-shareability micro-tool concepts (instant result in 10 seconds, no login);
+2. Outline the UI layout and micro-interactions for the fastest 1-hour MVP;
+3. Design a natural share-to-earn quota mechanic + pinned fan passcode reward.`
+          }
+        }
+      };
+
+      const PRO_VAULT_SOPS = [
+        {
+          stack: ["grok", "gemini"],
+          zh: { title: "01. 竞品 / 达人评论痛点挖矿", summary: "抓高频吐槽评论 → 聚类价格/体验/售后痛点 → 直接把用户原话变成短视频前 3 秒痛点开场。", prompt: "将收集到的 50-100 条海外竞品评论聚类为 5 大高频痛点，保留情绪原话，为每个痛点输出 2 条禁止广告腔的前 3 秒口播 Hook 与画面建议。" },
+          en: { title: "01. Competitor Comment Pain-Point Mining", summary: "Scrape high-engagement complaints → cluster friction points → turn verbatim quotes into 3s video hooks.", prompt: "Cluster these 50-100 competitor comments into the top 5 recurring pain points keeping verbatim phrasing, and draft 2 zero-fluff 3-second opening hooks per pain point." }
+        },
+        {
+          stack: ["gemini"],
+          zh: { title: "02. 多语种本地化素材矩阵", summary: "锁定高完播母稿 → 重构目标市场信任背书（德语重质保参数、美区重对比退换）→ 批量出 EN/DE/ES 字幕与配音变体。", prompt: "禁止逐字直译中文卖点。根据目标市场消费习惯重写 CTA 与信任背书，按原分镜时间码输出「时间码 | 原生口播 | 屏幕花字」表格。" },
+          en: { title: "02. Multi-Language Creative Matrix", summary: "Lock 1 proven winner → rebuild regional trust proof (DACH specs/warranty, US contrast/returns) → batch EN/DE/ES variants.", prompt: "Do not translate literally. Rewrite CTA and trust proof for the target market and output a synced [Timestamp | Native VO | On-Screen Text] table." }
+        },
+        {
+          stack: ["antigravity"],
+          zh: { title: "03. 异步达人建联与 CRM 清洗", summary: "Antigravity + MCP 后台校验真实互动与地区占比 → 生成结合达人近期视频细节的 25 词英文破冰 → 人工只审 Top 20 名单。", prompt: "基于达人主页数据与近期 3 条视频主题输出 JSON：fit_score(1-10)、red_flags、25词以内具体视频细节英文破冰句、低压力首次合作邮件草稿。" },
+          en: { title: "03. Async Creator Outreach & CRM Hygiene", summary: "Antigravity + MCP filters engagement quality in background → drafts 25-word personalized icebreakers → humans only review Top 20.", prompt: "Based on this creator's bio & recent 3 posts, return JSON with fit_score (1-10), red_flags, a specific <25-word icebreaker, and a low-friction outreach email." }
+        },
+        {
+          stack: ["muse"],
+          zh: { title: "04. 诊断报告式 Lead Magnet", summary: "输入潜在客户公开主页/门店链接 → 自动输出 4–6 项可见指标体检卡 + 3 条 Quick Wins → 用诊断结果自然约沟通。", prompt: "根据以下公开店铺/社媒主页生成一页纸「可见缺口体检报告」：总分拆解（定位/钩子/转化）+ 3 个具体流失缺口 + 未来 7 天可落地的 3 个 Quick Wins。" },
+          en: { title: "04. Diagnostic Audit Lead Magnet", summary: "Input a prospect's public storefront/social URL → auto-generate a 1-page visible-gap audit + 3 Quick Wins to book calls naturally.", prompt: "Generate a 1-page Visible-Gap Audit from this public storefront/profile: score breakdown (Positioning / Hook / Conversion), 3 concrete leaks, and 3 7-day Quick Wins." }
+        },
+        {
+          stack: ["gemini"],
+          zh: { title: "05. 广告素材疲劳度周报", summary: "每周对比近 7 天 vs 前 7 天 CTR / Hook Rate / CPA → 固定归类为【保留放量 / 微调首帧 / 淘汰重拍】驱动下周排期。", prompt: "将本周海外广告素材环比数据严格分为【保留放量】【微调首帧】【淘汰重拍】三档，诊断衰退环节（前3秒/中段/CTA）并给出下周 3 个补拍假设。" },
+          en: { title: "05. Weekly Ad Creative Fatigue Report", summary: "Compare 7d vs prior 7d CTR / Hook Rate / CPA → sort strictly into [Scale / Refresh Hook / Retire & Reshoot].", prompt: "Classify these WoW ad creative metrics strictly into [Scale], [Refresh First 3s], and [Retire & Reshoot]. Diagnose drop-off stage and propose 3 next-week test hypotheses." }
+        }
+      ];
+
+      function detectInitialLang() {
+        try {
+          const saved = localStorage.getItem(STORAGE_LANG_KEY);
+          if (saved === "zh" || saved === "en") return saved;
+        } catch {}
+        return (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+      }
+
+      const state = {
+        lang: detectInitialLang(),
+        activeTab: "intel",
+        tool: "all",
+        kind: "all",
+        onlyBookmarked: false,
+        query: "",
+        newsTool: "all",
+        genDirection: "content",
+        genGoal: "hook",
+        genTool: "auto",
+        genNiche: ""
+      };
+
+      const t = (key) => I18N[state.lang][key];
+
+      function loadJSON(key, fallback) {
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch { return fallback; }
+      }
+      function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+
+      function getQuotaState() {
+        const def = { remaining: SITE_CONFIG.initialFreeQuota, max: SITE_CONFIG.initialFreeQuota, isPro: false, shares: 0 };
+        return { ...def, ...loadJSON(STORAGE_QUOTA_KEY, def) };
+      }
+      function setQuotaState(next) { saveJSON(STORAGE_QUOTA_KEY, next); renderQuotaUI(); }
+      function getBookmarks() { return new Set(loadJSON(STORAGE_BOOKMARKS_KEY, [])); }
+      function getCustomItems() { return loadJSON(STORAGE_CUSTOM_KEY, []); }
+      function getSyncedData() { return window.__WORKBENCH_DATA__ && Array.isArray(window.__WORKBENCH_DATA__.items) ? window.__WORKBENCH_DATA__ : null; }
+
+      function getRegionItems() {
+        const synced = getSyncedData();
+        const base = synced && synced.items.length ? synced.items : [];
+        const custom = getCustomItems();
+        const seen = new Set();
+        const out = [];
+        for (const item of [...custom, ...base]) {
+          // In EN (Global) mode, show only global items (plus any user-added custom items)
+          const reg = item.region || "global";
+          if (state.lang === "en" && reg === "cn" && !String(item.id || "").startsWith("custom-")) continue;
+          const key = (item.url || "").trim().toLowerCase().replace(/\/+$/, "");
+          if (key && seen.has(key)) continue;
+          if (key) seen.add(key);
+          out.push(item);
+        }
+        return out;
+      }
+
+      function getRegionNews() {
+        const synced = getSyncedData();
+        const raw = synced && Array.isArray(synced.news) && synced.news.length ? [...synced.news, ...DEFAULT_NEWS] : DEFAULT_NEWS;
+        return raw.filter((n) => state.lang === "zh" || (n.region || "global") !== "cn");
+      }
+
+      function itemTitle(it) { return state.lang === "en" ? (it.name_en || it.name) : it.name; }
+      function itemDesc(it) { return state.lang === "en" ? (it.desc_en || it.desc) : it.desc; }
+      function itemKindLabel(kind) { return (t("kinds") && t("kinds")[kind]) || kind; }
+      function toolLabel(tool) {
+        const meta = BRAND_META[tool];
+        if (!meta) return tool;
+        return state.lang === "en" ? meta.labelEn : meta.labelZh;
+      }
+
+      function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+      function getHost(url) { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } }
+      function getPreviewImageUrl(item) {
+        if (item.preview_image === "fallback") return "";
+        if (item.preview_image) return item.preview_image;
+        const url = item.url || "";
+        const gh = url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/?#]+)/i);
+        if (gh) return `https://opengraph.githubassets.com/1/${gh[1]}/${gh[2]}`;
+        return `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=800&h=450`;
+      }
+      function getFallbackMshotUrl(url) { return `https://s0.wp.com/mshots/v1/${encodeURIComponent(url || "")}?w=800&h=450`; }
+      function brandTileMarkup(tool, size, extraClass) {
+        const meta = BRAND_META[tool] || BRAND_META.muse;
+        return `<span class="brand-tile ${escapeHtml(tool)} ${extraClass || ""}" style="width:${size}px;height:${size}px;">${meta.iconHtml(size)}</span>`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      async function copyText(text, msg) {
+        try { await navigator.clipboard.writeText(text); if (msg) showToast(msg); } catch {
+          const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+          if (msg) showToast(msg);
+        }
+      }
+
+      async function shareForBonus(customText) {
+        const shareUrl = window.location.href.split("#")[0];
+        const shareCopy = customText || (
+          state.lang === "en"
+            ? `Check out ${SITE_CONFIG.siteNameEn} — auto-scans new AI models every 6h + interactive AI playbook builder!\n${shareUrl}\n(X: ${SITE_CONFIG.xUrl} | IG: ${SITE_CONFIG.igUrl})`
+            : `推荐一个宝藏 AI 站点「${SITE_CONFIG.siteNameZh}」：每 6 小时自动巡检新模型 + 中英双区精选案例 + 10 秒定制 AI 玩法配方！\n直达：${shareUrl}\n（X：${SITE_CONFIG.xUrl} ｜ 小红书：${SITE_CONFIG.xhsUrl} ｜ INS：${SITE_CONFIG.igUrl}）`
+        );
+        let shared = false;
+        if (navigator.share && shareUrl.startsWith("http")) {
+          try { await navigator.share({ title: t("brand_name"), text: shareCopy, url: shareUrl }); shared = true; } catch {}
+        }
+        if (!shared) await copyText(shareCopy, "");
+        const q = getQuotaState();
+        if (!q.isPro) {
+          q.remaining += SITE_CONFIG.shareBonusQuota;
+          q.max = Math.max(q.max, q.remaining);
+          q.shares += 1;
+          setQuotaState(q);
+          showToast(state.lang === "en" ? `Share note copied! +${SITE_CONFIG.shareBonusQuota} quota added.` : `分享文案已复制！已为你增加 +${SITE_CONFIG.shareBonusQuota} 次生成额度`);
+        } else {
+          showToast(state.lang === "en" ? "Share note copied! Thanks for spreading the word." : "分享文案已复制，感谢推荐给朋友！");
+        }
+      }
+
+      function applyStaticI18n() {
+        document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+        document.title = t("page_title");
+        document.getElementById("navBrandText").textContent = t("brand_name");
+        document.getElementById("footerSiteName").textContent = t("brand_name");
+        document.getElementById("footerCadence").textContent = t("footer_cadence");
+        document.getElementById("footerXhsBtn").textContent = t("footer_xhs");
+        document.getElementById("regionChip").textContent = t("region_chip");
+        document.getElementById("xhsLabelDot").textContent = t("xhs_dot");
+        document.getElementById("xhsHomeText").textContent = t("xhs_home");
+        document.getElementById("xhsStatText").textContent = t("xhs_stat");
+        document.getElementById("heroTitle").innerHTML = t("hero_title_html");
+        document.getElementById("heroSub").textContent = t("hero_sub");
+        document.getElementById("breakingLabel").textContent = t("breaking_label");
+        document.getElementById("btnViewAllUpdates").textContent = t("view_all_updates");
+        document.getElementById("searchInput").placeholder = t("search_placeholder");
+        document.getElementById("nicheInput").placeholder = t("niche_placeholder");
+        document.getElementById("unlockOpt1Text").innerHTML = t("unlock_opt1_html");
+        document.getElementById("unlockOpt2Text").innerHTML = t("unlock_opt2_html");
+        document.getElementById("unlockXhsBtn").textContent = t("unlock_xhs_btn");
+        document.getElementById("passcodeInput").placeholder = t("passcode_placeholder");
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const val = t(el.dataset.i18n);
+          if (typeof val === "string") el.textContent = val;
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+
+        // Rebuild kind select options in current language
+        const kindSel = document.getElementById("kindFilter");
+        const prevKind = state.kind;
+        kindSel.innerHTML = [
+          `<option value="all">${t("all_kinds")}</option>`,
+          ...["案例库", "资讯", "提示词", "工具"].map((k) => `<option value="${k}">${itemKindLabel(k)}</option>`)
+        ].join("");
+        kindSel.value = prevKind;
+      }
+
+      function updateTabSlider() {
+        const activeBtn = document.querySelector('#mainTabs .tab-btn[aria-selected="true"]');
+        const slider = document.getElementById("tabSlider");
+        if (!activeBtn || !slider) return;
+        const navRect = document.getElementById("mainTabs").getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        slider.style.width = `${btnRect.width}px`;
+        slider.style.transform = `translateX(${btnRect.left - navRect.left - 4}px)`;
+      }
+
+      function switchTab(target) {
+        state.activeTab = target;
+        document.querySelectorAll("#mainTabs .tab-btn").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === target)));
+        document.querySelectorAll(".view-panel").forEach((p) => { p.hidden = p.id !== `panel-${target}`; });
+        updateTabSlider();
+      }
+
+      function renderHeroAndDock() {
+        const all = getRegionItems();
+        const synced = getSyncedData();
+        document.getElementById("liveStatusText").textContent = t("live_status")(synced && synced.updated_at, all.length);
+
+        // Breaking news bar
+        const news = getRegionNews();
+        const topBreaking = news.find((n) => n.breaking && n.url);
+        const bar = document.getElementById("breakingBar");
+        if (topBreaking) {
+          bar.hidden = false;
+          const link = document.getElementById("breakingLink");
+          link.href = topBreaking.url;
+          link.textContent = `${state.lang === "en" ? (topBreaking.text_en || topBreaking.text) : topBreaking.text} (${topBreaking.date || ""})`;
+        } else {
+          bar.hidden = true;
+        }
+
+        const counts = { muse: 0, gemini: 0, antigravity: 0, grok: 0 };
+        for (const it of all) if (counts[it.tool] !== undefined) counts[it.tool] += 1;
+
+        document.getElementById("toolDock").innerHTML = CORE_TOOLS.map((tool) => {
+          const meta = BRAND_META[tool];
+          return `
+            <button type="button" class="dock-card ${state.tool === tool ? "active" : ""}" data-tool="${tool}">
+              ${brandTileMarkup(tool, 44, "dock-icon")}
+              <div class="dock-info">
+                <div class="dock-top">
+                  <span class="dock-name">${toolLabel(tool)}</span>
+                  <span class="dock-count">${counts[tool]}</span>
+                </div>
+                <p class="dock-desc">${state.lang === "en" ? meta.taglineEn : meta.taglineZh}</p>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderFilterPills() {
+        const filterTools = state.lang === "zh" ? [...CORE_TOOLS, "cn_pick"] : CORE_TOOLS;
+        if (state.lang === "en" && state.tool === "cn_pick") state.tool = "all";
+
+        document.getElementById("toolFilters").innerHTML = [
+          `<button type="button" class="filter-pill plain ${state.tool === "all" ? "active" : ""}" data-tool="all">${t("all_tools")}</button>`,
+          ...filterTools.map((tool) => `
+            <button type="button" class="filter-pill ${state.tool === tool ? "active" : ""}" data-tool="${tool}">
+              ${brandTileMarkup(tool, 20, "pill-icon")}
+              <span>${toolLabel(tool)}</span>
+            </button>
+          `)
+        ].join("");
+      }
+
+      function renderCards() {
+        const allItems = getRegionItems();
+        const bookmarks = getBookmarks();
+        const q = state.query.trim().toLowerCase();
+
+        const filtered = allItems.filter((it) => {
+          const okTool = state.tool === "all" || it.tool === state.tool;
+          const okKind = state.kind === "all" || it.kind === state.kind;
+          const okBookmark = !state.onlyBookmarked || bookmarks.has(it.id);
+          const hay = `${it.name} ${it.name_en || ""} ${it.desc} ${it.desc_en || ""} ${it.tool} ${toolLabel(it.tool)} ${it.kind || ""} ${it.url}`.toLowerCase();
+          return okTool && okKind && okBookmark && (!q || hay.includes(q));
+        });
+
+        document.getElementById("badgeIntel").textContent = allItems.length;
+        document.getElementById("bookmarkCountText").textContent = bookmarks.size;
+
+        const grid = document.getElementById("cardGrid");
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="empty-state"><p style="margin:0 0 14px;font-size:15px;">${t("empty_text")}</p><button type="button" class="btn btn-dark" id="resetFiltersBtn">${t("reset_filters")}</button></div>`;
+          document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+            state.tool = "all"; state.kind = "all"; state.onlyBookmarked = false; state.query = "";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("kindFilter").value = "all";
+            document.getElementById("bookmarkFilterBtn").classList.remove("active");
+            document.getElementById("bookmarkFilterBtn").setAttribute("aria-pressed", "false");
+            renderHeroAndDock(); renderFilterPills(); renderCards();
+          });
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((it, idx) => {
+            const isBookmarked = bookmarks.has(it.id);
+            const isCustom = String(it.id || "").startsWith("custom-");
+            const host = getHost(it.url);
+            const title = itemTitle(it);
+            const desc = itemDesc(it);
+            return `
+              <article class="resource-card" data-tool="${escapeHtml(it.tool)}" style="--i:${Math.min(idx, 10)}">
+                <div>
+                  <div class="card-head">
+                    <div class="card-brand">
+                      ${brandTileMarkup(it.tool, 38, "card-icon")}
+                      <div class="card-meta-stack">
+                        <div class="tool-row">
+                          <span class="tool-name-label">${escapeHtml(toolLabel(it.tool))}</span>
+                          ${it.breaking ? `<span class="breaking-tag">${t("breaking_card_tag")}</span>` : ""}
+                          ${it.region === "cn" && state.lang === "zh" ? `<span class="cn-tag">${t("cn_card_tag")}</span>` : ""}
+                        </div>
+                        <span class="kind-chip">${escapeHtml(itemKindLabel(it.kind || "案例库"))}${it.date ? " · " + escapeHtml(it.date) : ""}</span>
+                      </div>
+                    </div>
+                    <div class="card-tools">
+                      <button type="button" class="icon-btn ${isBookmarked ? "bookmarked" : ""}" data-action="bookmark" data-id="${escapeHtml(it.id)}" aria-label="Bookmark">
+                        <svg viewBox="0 0 24 24" fill="${isBookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      </button>
+                      <button type="button" class="icon-btn" data-action="copy-url" data-url="${escapeHtml(it.url)}" aria-label="Copy URL">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      </button>
+                      ${isCustom ? `<button type="button" class="icon-btn" data-action="delete" data-id="${escapeHtml(it.id)}" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>` : ""}
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <h3 class="card-title">${escapeHtml(title)}</h3>
+                    <p class="card-desc">${escapeHtml(desc)}</p>
+                  </div>
+                  <div class="card-preview" data-action="preview" data-id="${escapeHtml(it.id)}" role="button" tabindex="0" aria-label="Preview ${escapeHtml(title)}">
+                    <div class="preview-chrome" aria-hidden="true">
+                      <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+                      <span class="chrome-url">${escapeHtml(host || it.url)}</span>
+                    </div>
+                    <div class="preview-stage ${getPreviewImageUrl(it) ? "" : "fallback"}">
+                      ${getPreviewImageUrl(it) ? `<img class="preview-img" src="${escapeHtml(getPreviewImageUrl(it))}" data-fallback="${escapeHtml(getFallbackMshotUrl(it.url))}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" />` : ""}
+                      <div class="preview-fallback">
+                        ${brandTileMarkup(it.tool, 34, "")}
+                        <span style="font-size:12.5px;font-weight:650;color:var(--ink);">${escapeHtml(host || title)}</span>
+                        <span style="font-size:11px;color:var(--muted);">${t("fallback_hint")}</span>
+                      </div>
+                      <div class="preview-overlay">
+                        <span class="preview-overlay-pill">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                          ${t("zoom_preview")}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-foot">
+                  <span class="host-tag">${escapeHtml(host || "Web")}</span>
+                  <div class="foot-actions">
+                    <button type="button" class="preview-mini-btn" data-action="preview" data-id="${escapeHtml(it.id)}">${t("preview_btn")}</button>
+                    <a class="visit-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">
+                      ${t("open_btn")}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll(".preview-img").forEach((img) => {
+          const stage = img.closest(".preview-stage");
+          const onLoaded = () => { if (img.naturalWidth > 0) stage.classList.add("loaded"); };
+          if (img.complete && img.naturalWidth > 0) onLoaded();
+          else img.addEventListener("load", onLoaded, { once: true });
+          img.addEventListener("error", () => {
+            const fb = img.dataset.fallback;
+            if (fb && img.src !== fb && !img.dataset.triedFallback) {
+              img.dataset.triedFallback = "1";
+              img.src = fb;
+            } else {
+              stage.classList.add("fallback");
+            }
+          });
+        });
+      }
+
+      // ================== RECIPE GENERATOR ==================
+      function renderGeneratorControls() {
+        document.getElementById("directionChoices").innerHTML = DIRECTIONS.map(
+          (d) => `<button type="button" class="choice-btn ${state.genDirection === d.id ? "selected" : ""}" data-dir="${d.id}">${d[state.lang]}</button>`
+        ).join("");
+
+        document.getElementById("goalChoices").innerHTML = GOALS.map(
+          (g) => `<button type="button" class="choice-btn ${state.genGoal === g.id ? "selected" : ""}" data-goal="${g.id}">${g[state.lang]}</button>`
+        ).join("");
+
+        document.getElementById("genToolChoices").innerHTML = [
+          `<button type="button" class="filter-pill plain ${state.genTool === "auto" ? "active" : ""}" data-gtool="auto" style="min-height:34px;font-size:12.5px;">${t("auto_stack")}</button>`,
+          ...CORE_TOOLS.map((tool) => `
+            <button type="button" class="filter-pill ${state.genTool === tool ? "active" : ""}" data-gtool="${tool}" style="min-height:34px;font-size:12.5px;">
+              ${brandTileMarkup(tool, 18, "pill-icon")}
+              <span>${toolLabel(tool)}</span>
+            </button>
+          `)
+        ].join("");
+      }
+
+      function renderQuotaUI() {
+        const q = getQuotaState();
+        const badge = document.getElementById("quotaBadge");
+        const vault = document.getElementById("proVault");
+        const growthTitle = document.getElementById("growthBoxTitle");
+        const growthDesc = document.getElementById("growthBoxDesc");
+        const unlockBtn = document.getElementById("btnOpenUnlock");
+
+        if (q.isPro) {
+          badge.className = "quota-badge pro";
+          badge.textContent = t("quota_pro");
+          vault.hidden = false;
+          growthTitle.textContent = t("growth_title_pro");
+          growthDesc.innerHTML = t("growth_desc_pro");
+          unlockBtn.hidden = true;
+          renderProVault();
+        } else {
+          badge.className = `quota-badge ${q.remaining === 0 ? "low" : ""}`;
+          badge.textContent = t("quota_left")(q.remaining, q.max);
+          vault.hidden = true;
+          growthTitle.textContent = t("growth_title_free");
+          growthDesc.innerHTML = t("growth_desc_free");
+          unlockBtn.hidden = false;
+        }
+      }
+
+      function renderProVault() {
+        document.getElementById("proVaultGrid").innerHTML = PRO_VAULT_SOPS.map((sop, idx) => {
+          const copy = sop[state.lang];
+          return `
+            <article class="vault-card">
+              <div>
+                <div class="stack-row" style="margin-bottom:8px;">
+                  ${sop.stack.map((tool) => `<span class="stack-badge">${brandTileMarkup(tool, 16, "pill-icon")}<span>${toolLabel(tool)}</span></span>`).join("")}
+                </div>
+                <h4>${escapeHtml(copy.title)}</h4>
+                <p>${escapeHtml(copy.summary)}</p>
+              </div>
+              <button type="button" class="btn copy-btn" data-vault-copy="${idx}" style="width:100%;">${t("vault_copy_btn")}</button>
+            </article>
+          `;
+        }).join("");
+      }
+
+      let currentRecipePayload = null;
+
+      function buildAndRenderRecipe(consumeQuota) {
+        const q = getQuotaState();
+        if (consumeQuota && !q.isPro) {
+          if (q.remaining <= 0) {
+            openUnlockModal(
+              state.lang === "en"
+                ? "Free quota reached. Share for +5 instant generations, or follow X / RedNote / IG to grab the Pro passcode."
+                : "当前免费生成额度已用完，分享本站可立刻 +5 次，或任意关注 X / 小红书 / Instagram 拿粉丝暗号永久解锁无限次。"
+            );
+            return;
+          }
+          q.remaining -= 1;
+          setQuotaState(q);
+        }
+
+        const dirObj = DIRECTIONS.find((d) => d.id === state.genDirection) || DIRECTIONS[0];
+        const tplGroup = RECIPE_TEMPLATES[state.genGoal] || RECIPE_TEMPLATES.hook;
+        const tpl = tplGroup[state.lang];
+        const niche = state.genNiche.trim() || (state.lang === "en" ? "Your Niche" : "你的细分赛道");
+
+        let stack = [...tplGroup.defaultStack];
+        if (state.genTool !== "auto") stack = [state.genTool, ...stack.filter((x) => x !== state.genTool)].slice(0, 2);
+
+        const toolNames = stack.map((x) => toolLabel(x)).join(" + ");
+        const title = tpl.titleFn(dirObj[state.lang], niche);
+        const prompt = tpl.promptFn(dirObj[state.lang], niche, toolNames);
+
+        const related = getRegionItems().filter((it) => stack.includes(it.tool)).slice(0, 3);
+        currentRecipePayload = { title, toolNames, pipeline: tpl.pipeline, tip: tpl.tip, prompt };
+
+        document.getElementById("recipeOutput").innerHTML = `
+          <div class="recipe-stream" key="${Date.now()}">
+            <div class="recipe-eyebrow">${t("recipe_eyebrow")}</div>
+            <h3 class="recipe-title">${escapeHtml(title)}</h3>
+
+            <div class="stack-row">
+              ${stack.map((x) => `<span class="stack-badge">${brandTileMarkup(x, 18, "pill-icon")}<span>${toolLabel(x)}</span></span>`).join("")}
+              <span class="stack-badge text-only">${escapeHtml(dirObj[state.lang])}</span>
+            </div>
+
+            <div class="pipeline">
+              ${tpl.pipeline.map((s, i) => `<span class="pipe-step">${escapeHtml(s)}</span>${i < tpl.pipeline.length - 1 ? '<span class="pipe-arrow" aria-hidden="true">→</span>' : ""}`).join("")}
+            </div>
+
+            <div class="recipe-tip"><strong>${t("recipe_tip_label")}</strong>${escapeHtml(tpl.tip)}</div>
+
+            <div class="prompt-card">
+              <div class="prompt-head">
+                <span>${t("recipe_prompt_label")}</span>
+                <button type="button" class="btn copy-btn" id="btnCopyRecipePrompt" style="padding:4px 11px;min-height:28px;font-size:12px;">${t("copy_prompt_btn")}</button>
+              </div>
+              <pre class="prompt-pre">${escapeHtml(prompt)}</pre>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div class="prompt-head" style="margin-bottom:6px;"><span>${t("related_label")}</span></div>
+              <div class="related-cases">
+                ${related.map((it) => `
+                  <a class="related-item" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">
+                    <span style="display:inline-flex;align-items:center;gap:9px;min-width:0;">
+                      ${brandTileMarkup(it.tool, 24, "pill-icon")}
+                      <span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(itemTitle(it))}</span>
+                    </span>
+                    <span style="font-size:12px;color:var(--muted);flex-shrink:0;">${t("open_short")}</span>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-dark" id="btnCopyFullRecipe" style="flex:1;">${t("copy_full_recipe")}</button>
+              <button type="button" class="btn" id="btnShareThisRecipe">${t("share_recipe_btn")}</button>
+            </div>
+          </div>
+        `;
+
+        if (consumeQuota) showToast(state.lang === "en" ? "Custom AI playbook generated!" : "已为你生成新的专属 AI 玩法配方");
+      }
+
+      // ================== UPDATES TIMELINE ==================
+      function renderNewsFilters() {
+        document.getElementById("newsFilters").innerHTML = [
+          `<button type="button" class="filter-pill plain ${state.newsTool === "all" ? "active" : ""}" data-news-tool="all" style="min-height:32px;padding:4px 12px;font-size:12.5px;">${t("all_tools")}</button>`,
+          ...CORE_TOOLS.map((tool) => `
+            <button type="button" class="filter-pill ${state.newsTool === tool ? "active" : ""}" data-news-tool="${tool}" style="min-height:32px;padding:4px 11px 4px 7px;font-size:12.5px;">
+              ${brandTileMarkup(tool, 18, "pill-icon")}
+              <span>${toolLabel(tool)}</span>
+            </button>
+          `)
+        ].join("");
+      }
+
+      function renderTimeline() {
+        const all = getRegionNews();
+        document.getElementById("badgeUpdates").textContent = all.length;
+        const filtered = state.newsTool === "all" ? all : all.filter((n) => n.tool === state.newsTool);
+
+        document.getElementById("timelineList").innerHTML = filtered
+          .map((n, idx) => {
+            const text = state.lang === "en" ? (n.text_en || n.text) : n.text;
+            return `
+              <article class="timeline-card ${n.breaking ? "is-breaking" : ""}" style="--i:${Math.min(idx, 10)}">
+                ${brandTileMarkup(n.tool, 40, "card-icon")}
+                <div class="timeline-content">
+                  <div class="timeline-top">
+                    <span class="timeline-tool">${escapeHtml(toolLabel(n.tool))}</span>
+                    ${n.breaking ? `<span class="breaking-tag">${t("breaking_card_tag")}</span>` : ""}
+                    <span class="timeline-date">${escapeHtml(n.date || "")}</span>
+                  </div>
+                  <p class="timeline-text">
+                    ${n.url ? `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)} ↗</a>` : escapeHtml(text)}
+                  </p>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // ================== FULL RE-RENDER ON LANG SWITCH ==================
+      function renderAll() {
+        applyStaticI18n();
+        renderHeroAndDock();
+        renderFilterPills();
+        renderCards();
+        renderGeneratorControls();
+        renderQuotaUI();
+        buildAndRenderRecipe(false);
+        renderNewsFilters();
+        renderTimeline();
+        requestAnimationFrame(updateTabSlider);
+      }
+
+      // ================== MODALS ==================
+      const unlockModal = document.getElementById("unlockModal");
+      const unlockError = document.getElementById("unlockError");
+      function openUnlockModal(hintMsg) {
+        document.getElementById("passcodeInput").value = "";
+        unlockError.textContent = hintMsg || "";
+        unlockModal.showModal();
+        document.getElementById("passcodeInput").focus();
+      }
+      document.getElementById("btnOpenUnlock").addEventListener("click", () => openUnlockModal(""));
+      document.getElementById("closeUnlockBtn").addEventListener("click", () => unlockModal.close());
+      document.getElementById("cancelUnlockBtn").addEventListener("click", () => unlockModal.close());
+      document.getElementById("btnModalShare").addEventListener("click", () => { shareForBonus(); unlockModal.close(); });
+      document.getElementById("unlockForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("passcodeInput").value.trim().toUpperCase();
+        if (code === SITE_CONFIG.proPasscode.toUpperCase()) {
+          const q = getQuotaState(); q.isPro = true; setQuotaState(q);
+          unlockModal.close();
+          showToast(state.lang === "en" ? "Passcode verified! Pro Unlimited & 5 Growth SOPs unlocked." : "暗号验证成功！已永久解锁 Pro 无限额度与出海 5 大 SOP");
+        } else {
+          unlockError.textContent = state.lang === "en" ? "Invalid code. Follow X / RedNote / Instagram to grab the pinned fan code." : "暗号不正确哦，请任意关注 X / 小红书 / Instagram 查看置顶或简介里的粉丝暗号。";
+        }
+      });
+
+      const previewModal = document.getElementById("previewModal");
+      let activePreviewItem = null;
+      function renderPreviewMode(mode) {
+        if (!activePreviewItem) return;
+        const viewport = document.getElementById("pmViewport");
+        const liveNote = document.getElementById("pmLiveNote");
+        document.getElementById("pmTabShot").classList.toggle("active", mode === "shot");
+        document.getElementById("pmTabLive").classList.toggle("active", mode === "live");
+        if (mode === "live") {
+          liveNote.hidden = false;
+          viewport.innerHTML = `<iframe src="${escapeHtml(activePreviewItem.url)}" title="${escapeHtml(itemTitle(activePreviewItem))}" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>`;
+        } else {
+          liveNote.hidden = true;
+          const imgUrl = getPreviewImageUrl(activePreviewItem);
+          const fbUrl = getFallbackMshotUrl(activePreviewItem.url);
+          if (!imgUrl) {
+            viewport.innerHTML = `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#fff,#f5f3ff);padding:24px;text-align:center;">${brandTileMarkup(activePreviewItem.tool, 48, "")}<div style="font-size:16px;font-weight:700;">${escapeHtml(itemTitle(activePreviewItem))}</div><div style="font-size:13px;color:var(--muted);">${escapeHtml(getHost(activePreviewItem.url))} · ${t("fallback_hint")}</div></div>`;
+          } else {
+            viewport.innerHTML = `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(itemTitle(activePreviewItem))}" referrerpolicy="no-referrer" />`;
+            const img = viewport.querySelector("img");
+            img.addEventListener("error", () => { if (img.src !== fbUrl) img.src = fbUrl; }, { once: true });
+          }
+        }
+      }
+      function openPreviewModal(itemId) {
+        const item = getRegionItems().find((it) => it.id === itemId);
+        if (!item) return;
+        activePreviewItem = item;
+        document.getElementById("pmBrandIcon").innerHTML = brandTileMarkup(item.tool, 34, "");
+        document.getElementById("previewModalTitle").textContent = itemTitle(item);
+        document.getElementById("pmHost").textContent = `${getHost(item.url)} · ${itemKindLabel(item.kind || "案例库")} · ${item.date || ""}`;
+        document.getElementById("pmDesc").textContent = itemDesc(item) || "";
+        document.getElementById("pmVisitLink").href = item.url;
+        renderPreviewMode("shot");
+        previewModal.showModal();
+      }
+      document.getElementById("closePreviewBtn").addEventListener("click", () => { document.getElementById("pmViewport").innerHTML = ""; previewModal.close(); });
+      previewModal.addEventListener("close", () => { document.getElementById("pmViewport").innerHTML = ""; });
+      document.getElementById("pmTabShot").addEventListener("click", () => renderPreviewMode("shot"));
+      document.getElementById("pmTabLive").addEventListener("click", () => renderPreviewMode("live"));
+      document.getElementById("pmCopyBtn").addEventListener("click", () => { if (activePreviewItem) copyText(activePreviewItem.url, state.lang === "en" ? "Link copied" : "链接已复制"); });
+
+      // ================== EVENTS ==================
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextLang = btn.dataset.lang;
+          if (nextLang === state.lang) return;
+          state.lang = nextLang;
+          try { localStorage.setItem(STORAGE_LANG_KEY, nextLang); } catch {}
+          renderAll();
+          showToast(nextLang === "en" ? "Switched to English · Global Edition" : "已切换为中文 · Global + 中国精选");
+        });
+      });
+
+      document.getElementById("btnViewAllUpdates").addEventListener("click", () => {
+        switchTab("updates");
+        document.getElementById("panel-updates").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("cardGrid").addEventListener("pointermove", (e) => {
+        const card = e.target.closest(".resource-card");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => navbar.classList.toggle("scrolled", window.scrollY > 12), { passive: true });
+      document.getElementById("mainTabs").addEventListener("click", (e) => { const btn = e.target.closest(".tab-btn"); if (btn) switchTab(btn.dataset.tab); });
+
+      document.getElementById("toolDock").addEventListener("click", (e) => {
+        const card = e.target.closest(".dock-card");
+        if (!card) return;
+        state.tool = state.tool === card.dataset.tool ? "all" : card.dataset.tool;
+        if (state.activeTab !== "intel") switchTab("intel");
+        renderHeroAndDock(); renderFilterPills(); renderCards();
+        document.getElementById("filterBar").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("toolFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-pill[data-tool]");
+        if (!btn) return;
+        state.tool = btn.dataset.tool;
+        renderHeroAndDock(); renderFilterPills(); renderCards();
+      });
+
+      document.getElementById("kindFilter").addEventListener("change", (e) => { state.kind = e.target.value; renderCards(); });
+      document.getElementById("bookmarkFilterBtn").addEventListener("click", (e) => {
+        state.onlyBookmarked = !state.onlyBookmarked;
+        e.currentTarget.classList.toggle("active", state.onlyBookmarked);
+        e.currentTarget.setAttribute("aria-pressed", String(state.onlyBookmarked));
+        renderCards();
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", (e) => { state.query = e.target.value; renderCards(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          e.preventDefault(); if (state.activeTab !== "intel") switchTab("intel"); searchInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
+          searchInput.value = ""; state.query = ""; renderCards();
+        }
+      });
+
+      document.getElementById("cardGrid").addEventListener("click", (e) => {
+        const previewTrigger = e.target.closest("[data-action='preview']");
+        if (previewTrigger) { openPreviewModal(previewTrigger.dataset.id); return; }
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        if (action === "bookmark") {
+          const id = btn.dataset.id;
+          const bookmarks = getBookmarks();
+          if (bookmarks.has(id)) { bookmarks.delete(id); showToast(state.lang === "en" ? "Removed from saved" : "已取消收藏"); }
+          else { bookmarks.add(id); showToast(state.lang === "en" ? "Saved!" : "已加入我的收藏"); }
+          saveJSON(STORAGE_BOOKMARKS_KEY, Array.from(bookmarks));
+          renderCards();
+          const newBtn = document.querySelector(`button[data-action="bookmark"][data-id="${CSS.escape(id)}"]`);
+          if (newBtn) newBtn.classList.add("pop");
+        } else if (action === "copy-url") {
+          copyText(btn.dataset.url, state.lang === "en" ? "URL copied" : "资源链接已复制");
+        } else if (action === "delete") {
+          saveJSON(STORAGE_CUSTOM_KEY, getCustomItems().filter((x) => x.id !== btn.dataset.id));
+          renderHeroAndDock(); renderCards();
+          showToast(state.lang === "en" ? "Deleted" : "已移除自定义收藏");
+        }
+      });
+
+      document.getElementById("cardGrid").addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches(".card-preview[data-action='preview']")) {
+          e.preventDefault(); openPreviewModal(e.target.dataset.id);
+        }
+      });
+
+      document.getElementById("directionChoices").addEventListener("click", (e) => { const b = e.target.closest(".choice-btn[data-dir]"); if (b) { state.genDirection = b.dataset.dir; renderGeneratorControls(); } });
+      document.getElementById("goalChoices").addEventListener("click", (e) => { const b = e.target.closest(".choice-btn[data-goal]"); if (b) { state.genGoal = b.dataset.goal; renderGeneratorControls(); } });
+      document.getElementById("genToolChoices").addEventListener("click", (e) => { const b = e.target.closest(".filter-pill[data-gtool]"); if (b) { state.genTool = b.dataset.gtool; renderGeneratorControls(); } });
+      document.getElementById("nicheInput").addEventListener("input", (e) => { state.genNiche = e.target.value; });
+      document.getElementById("btnGenerate").addEventListener("click", () => buildAndRenderRecipe(true));
+
+      document.getElementById("recipeOutput").addEventListener("click", (e) => {
+        if (!currentRecipePayload) return;
+        if (e.target.closest("#btnCopyRecipePrompt")) {
+          const btn = e.target.closest("#btnCopyRecipePrompt");
+          copyText(currentRecipePayload.prompt, state.lang === "en" ? "Prompt copied!" : "专属 Prompt 已复制");
+          btn.classList.add("copied"); btn.textContent = t("copied_label");
+          setTimeout(() => { btn.classList.remove("copied"); btn.textContent = t("copy_prompt_btn"); }, 1600);
+        } else if (e.target.closest("#btnCopyFullRecipe")) {
+          const text = `【${currentRecipePayload.title}】\nStack: ${currentRecipePayload.toolNames}\nPipeline: ${currentRecipePayload.pipeline.join(" → ")}\nEdge: ${currentRecipePayload.tip}\n\n--- Prompt ---\n${currentRecipePayload.prompt}\n\n— ${t("brand_name")} (${SITE_CONFIG.xUrl})`;
+          copyText(text, state.lang === "en" ? "Full playbook copied!" : "完整配方笔记已复制");
+        } else if (e.target.closest("#btnShareThisRecipe")) {
+          const shareUrl = window.location.href.split("#")[0];
+          const text = state.lang === "en"
+            ? `Just built "${currentRecipePayload.title}" (${currentRecipePayload.toolNames}) on ${SITE_CONFIG.siteNameEn}!\nTry it: ${shareUrl}\nCurated by ${SITE_CONFIG.xUrl}`
+            : `我刚在「${SITE_CONFIG.siteNameZh}」生成了一套【${currentRecipePayload.title}】（${currentRecipePayload.toolNames}），很好抄作业！\n去试试：${shareUrl}\nX：${SITE_CONFIG.xUrl}`;
+          shareForBonus(text);
+        }
+      });
+
+      document.getElementById("proVaultGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-vault-copy]");
+        if (!btn) return;
+        const sop = PRO_VAULT_SOPS[Number(btn.dataset.vaultCopy)];
+        if (!sop) return;
+        copyText(sop[state.lang].prompt, state.lang === "en" ? "SOP prompt copied!" : "已复制实战 Prompt");
+        btn.classList.add("copied"); btn.textContent = t("copied_label");
+        setTimeout(() => { btn.classList.remove("copied"); btn.textContent = t("vault_copy_btn"); }, 1600);
+      });
+
+      document.getElementById("newsFilters").addEventListener("click", (e) => {
+        const b = e.target.closest(".filter-pill[data-news-tool]");
+        if (b) { state.newsTool = b.dataset.newsTool; renderNewsFilters(); renderTimeline(); }
+      });
+
+      document.getElementById("btnShare").addEventListener("click", () => shareForBonus());
+      document.getElementById("btnFooterShare").addEventListener("click", () => shareForBonus());
+      document.getElementById("btnGenShare").addEventListener("click", () => shareForBonus());
+
+      const addModal = document.getElementById("addModal");
+      const addForm = document.getElementById("addForm");
+      document.getElementById("btnAdd").addEventListener("click", () => { addForm.reset(); addModal.showModal(); document.getElementById("fName").focus(); });
+      document.getElementById("closeModalBtn").addEventListener("click", () => addModal.close());
+      document.getElementById("cancelModalBtn").addEventListener("click", () => addModal.close());
+      addForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const item = {
+          id: `custom-${Date.now()}`,
+          tool: document.getElementById("fTool").value,
+          region: state.lang === "en" ? "global" : "cn",
+          kind: document.getElementById("fKind").value,
+          name: document.getElementById("fName").value.trim(),
+          name_en: document.getElementById("fName").value.trim(),
+          url: document.getElementById("fUrl").value.trim(),
+          desc: document.getElementById("fDesc").value.trim(),
+          desc_en: document.getElementById("fDesc").value.trim(),
+          date: new Date().toISOString().slice(0, 10)
+        };
+        const custom = getCustomItems(); custom.unshift(item); saveJSON(STORAGE_CUSTOM_KEY, custom);
+        addModal.close();
+        if (state.activeTab !== "intel") switchTab("intel");
+        renderHeroAndDock(); renderCards();
+        showToast(state.lang === "en" ? "Saved locally!" : "已添加到你的本地私藏");
+      });
+
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const payload = { site: t("brand_name"), lang: state.lang, exported_at: new Date().toISOString(), items: getRegionItems(), bookmarks: Array.from(getBookmarks()) };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = `linye_vision_ai_${state.lang}_${new Date().toISOString().slice(0, 10)}.json`; a.click();
+        URL.revokeObjectURL(url);
+        showToast(state.lang === "en" ? "Exported JSON!" : "已导出收藏 JSON");
+      });
+
+      window.addEventListener("resize", updateTabSlider);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
