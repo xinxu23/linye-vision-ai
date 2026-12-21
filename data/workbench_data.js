@@ -285,7 +285,7 @@ window.__WORKBENCH_DATA__ = {
       "desc": "国产高质感 AI 视频与图生视频创意广场，直接看热门镜头提示词与运镜案例。",
       "desc_en": "High-fidelity AI video generation showcase featuring trending camera prompts and visual demos.",
       "url": "https://klingai.com/",
-      "preview_image": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/kling-web/kling-logo-payment-en.png",
+      "preview_image": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-web/kling-logo-payment-en.png",
       "date": "2026-12-21",
       "breaking": false,
       "source": "curated"
