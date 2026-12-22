@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22 13:38",
-  "content_signature": "92221f3d1238c21993fd0943ca04e152685b7b9cf06533dd242220745223aa7d",
+  "updated_at": "2026-12-22 22:49",
+  "content_signature": "c69e900fdbee615d84c31c50e01a75e6502394250e16ca47625a311e9a5475e4",
   "total": 42,
   "breaking_count": 15,
   "items": [
@@ -500,6 +500,21 @@
       "source": "rss:Google AI Blog"
     },
     {
+      "id": "485b3725f878d0a2",
+      "tool": "openai",
+      "region": "global",
+      "kind": "资讯",
+      "name": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "name_en": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "desc": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, a...",
+      "desc_en": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, a...",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "preview_image": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fopenai.com%2Findex%2Fchatgpt-financial-services-updates?w=800&h=450",
+      "date": "2026-12-22",
+      "breaking": true,
+      "source": "rss:OpenAI News"
+    },
+    {
       "id": "9935b53850acd722",
       "tool": "openai",
       "region": "global",
@@ -555,21 +570,6 @@
       "desc_en": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
       "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "preview_image": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fopenai.com%2Fbusiness%2Fcustomer-stories%2Fhebbia-gpt-6-3-astra?w=800&h=450",
-      "date": "2026-12-22",
-      "breaking": true,
-      "source": "rss:OpenAI News"
-    },
-    {
-      "id": "7bcfd617ed679f32",
-      "tool": "openai",
-      "region": "global",
-      "kind": "资讯",
-      "name": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "name_en": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "desc": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak ...",
-      "desc_en": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak ...",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "preview_image": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fopenai.com%2Findex%2Fintroducing-gpt-6-2-cyber?w=800&h=450",
       "date": "2026-12-22",
       "breaking": true,
       "source": "rss:OpenAI News"
@@ -640,20 +640,20 @@
       "tool": "claude",
       "region": "global",
       "title": "Claude",
-      "text": "[anthropics/claude-code] 发布 v2.1.353",
-      "text_en": "[anthropics/claude-code] Released v2.1.353",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
-      "date": "2026-12-18",
+      "text": "[anthropics/claude-code] 发布 v2.1.354",
+      "text_en": "[anthropics/claude-code] Released v2.1.354",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "date": "2026-12-21",
       "breaking": true
     },
     {
       "tool": "claude",
       "region": "global",
       "title": "Claude",
-      "text": "[anthropics/claude-code] 发布 v2.1.354",
-      "text_en": "[anthropics/claude-code] Released v2.1.354",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
-      "date": "2026-12-21",
+      "text": "[anthropics/claude-code] 发布 v2.1.356",
+      "text_en": "[anthropics/claude-code] Released v2.1.356",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+      "date": "2026-12-22",
       "breaking": true
     },
     {
@@ -720,6 +720,16 @@
       "tool": "openai",
       "region": "global",
       "title": "ChatGPT",
+      "text": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "text_en": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "date": "2026-12-22",
+      "breaking": true
+    },
+    {
+      "tool": "openai",
+      "region": "global",
+      "title": "ChatGPT",
       "text": "Introducing OpenAI Voyager",
       "text_en": "Introducing OpenAI Voyager",
       "url": "https://openai.com/index/voyager",
@@ -753,16 +763,6 @@
       "text": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
       "text_en": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
       "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "date": "2026-12-22",
-      "breaking": true
-    },
-    {
-      "tool": "openai",
-      "region": "global",
-      "title": "ChatGPT",
-      "text": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "text_en": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
       "date": "2026-12-22",
       "breaking": true
     },
