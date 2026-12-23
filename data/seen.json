@@ -231,5 +231,75 @@
     "url": "https://openai.com/business/customer-stories/qodo",
     "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
     "first_seen": "2026-12-21"
+  },
+  "2c3345b628fb4aec": {
+    "url": "https://meoo.com/",
+    "title": "阿里云 秒悟 Meoo（一句话做全栈工具）",
+    "first_seen": "2026-12-23"
+  },
+  "42e2bd850e0efb8a": {
+    "url": "https://miaoda.baidu.com/",
+    "title": "百度 秒哒（做应用 + 社区分发接商单）",
+    "first_seen": "2026-12-23"
+  },
+  "bdf5bb36a8be45bc": {
+    "url": "https://www.yourware.cn/",
+    "title": "YouWare（Vibe Coding 作品分发社区）",
+    "first_seen": "2026-12-23"
+  },
+  "4ec5ed7321d2d145": {
+    "url": "https://tbox.alipay.com/",
+    "title": "支付宝百宝箱 Tbox（一键发支付宝小程序）",
+    "first_seen": "2026-12-23"
+  },
+  "43d34fb250a0f6a5": {
+    "url": "https://modelscope.cn/studios",
+    "title": "魔搭创空间（阿里 AI 应用展示社区）",
+    "first_seen": "2026-12-23"
+  },
+  "a393a179a9c2b34c": {
+    "url": "https://yuanqi.tencent.com/",
+    "title": "腾讯元器（微信/QQ 生态智能体分发）",
+    "first_seen": "2026-12-23"
+  },
+  "c0555f6d412a8c2a": {
+    "url": "https://nocode.cn/",
+    "title": "美团 NoCode（零代码小工具广场）",
+    "first_seen": "2026-12-23"
+  },
+  "f4ae65540302e79d": {
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "title": "70 of our most helpful tips and prompts of 2026",
+    "first_seen": "2026-12-23"
+  },
+  "485b3725f878d0a2": {
+    "url": "https://openai.com/index/chatgpt-financial-services-updates",
+    "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+    "first_seen": "2026-12-23"
+  },
+  "9935b53850acd722": {
+    "url": "https://openai.com/index/voyager",
+    "title": "Introducing OpenAI Voyager",
+    "first_seen": "2026-12-23"
+  },
+  "446ffdd3202a17c5": {
+    "url": "https://openai.com/index/gpt-ada-physics",
+    "title": "GPT-Ada helps physicists make progress on decades-old problems",
+    "first_seen": "2026-12-23"
+  },
+  "7686e777aa8296aa": {
+    "url": "https://openai.com/index/next-generation-game-development",
+    "title": "The next generation of game development",
+    "first_seen": "2026-12-23"
+  },
+  "8d12fe1fc95325c9": {
+    "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+    "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+    "first_seen": "2026-12-23"
+  },
+  "52890464b930b8e6": {
+    "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "first_seen": "2026-12-23"
   }
 }

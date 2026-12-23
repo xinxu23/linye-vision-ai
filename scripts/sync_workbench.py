@@ -403,7 +403,8 @@ def enrich_webpage_metadata(entry: Dict[str, Any]) -> Dict[str, Any]:
         if not enriched.get("desc") and parser.description:
             enriched["desc"] = parser.description[:160]
         og_img = resolve_preview_url(parser.image, entry["url"])
-        if og_img and "favicon" not in og_img.lower():
+        bad_logo_hints = ("favicon", "logo.svg", "nocode-logo.png", "240-240")
+        if og_img and not any(h in og_img.lower() for h in bad_logo_hints):
             enriched["preview_image"] = og_img
     except Exception as exc:
         print(f"[info] Metadata fallback for {entry['url']}: {exc}")
