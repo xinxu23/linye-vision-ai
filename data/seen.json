@@ -301,5 +301,10 @@
     "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
     "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
     "first_seen": "2026-12-23"
+  },
+  "7bcfd617ed679f32": {
+    "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+    "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+    "first_seen": "2026-12-23"
   }
 }
