@@ -306,5 +306,10 @@
     "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
     "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
     "first_seen": "2026-12-23"
+  },
+  "4fab33da78714cc2": {
+    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+    "title": "A Sonnet for Another Machine",
+    "first_seen": "2026-12-24"
   }
 }
