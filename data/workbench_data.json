@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24 05:13",
-  "content_signature": "788d41690a4a2a5539c6fc4db0010315c323261ebfd8ce293aadbf378cdb119d",
+  "updated_at": "2026-12-24 22:34",
+  "content_signature": "6a72f4daad1b019e21be4df07ebac7f078cea14e14842b83140a553a82e396fb",
   "total": 49,
   "breaking_count": 15,
   "items": [
@@ -224,7 +224,7 @@
       "desc": "对比浏览器端提示词管理与评测工作流工具。",
       "desc_en": "Comparison of browser-side prompt managers and evaluation workflows built for Grok power users.",
       "url": "https://prompt-architects.com/blog/651-best-prompt-tools-for-grok-users-2026",
-      "preview_image": "https://prompt-architects.com/blog/651-best-prompt-tools-for-grok-users-2026/opengraph-image?910cd9720e632228",
+      "preview_image": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fprompt-architects.com%2Fblog%2F651-best-prompt-tools-for-grok-users-2026?w=800&h=450",
       "date": "2026-12-24",
       "breaking": false,
       "source": "curated"
