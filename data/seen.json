@@ -316,5 +316,10 @@
     "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
     "title": "60 of our biggest announcements in 2026",
     "first_seen": "2026-12-29"
+  },
+  "bd9980bea6647d2d": {
+    "url": "https://huggingface.co/blog/agentic-resource-discovery",
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "first_seen": "2026-12-31"
   }
 }
