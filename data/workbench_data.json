@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01 14:39",
-  "content_signature": "3a6b58ea615bf0f197b7eef303cdc0348ff87789dca9925a083827279d5fb563",
+  "updated_at": "2027-01-01 23:20",
+  "content_signature": "8577d880b3e265490550237708279200779376dc1663c5465a4c8ab72aa6f8be",
   "total": 49,
   "breaking_count": 15,
   "items": [
@@ -419,7 +419,7 @@
       "desc": "阿里魔搭社区旗下 AI 应用托管与作品广场，送免费基础算力，把 AI 小工具与 Demo 部署上线即可获精准开发者流量。",
       "desc_en": "Alibaba ModelScope showcase for deploying AI demos and tools with free compute and community traffic.",
       "url": "https://modelscope.cn/studios",
-      "preview_image": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fmodelscope.cn%2Fstudios?w=800&h=450",
+      "preview_image": "https://cdn.modelscope.cn/social-thumbnails/studios.png",
       "date": "2027-01-01",
       "breaking": false,
       "source": "curated"
